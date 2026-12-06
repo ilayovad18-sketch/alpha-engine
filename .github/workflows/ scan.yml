@@ -16,6 +16,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests==2.32.3
       - run: python scan.py
+      - run: python bars.py
       - name: Commit data.json
         run: |
           git config user.name "alpha-engine-bot"
@@ -23,3 +24,11 @@ jobs:
           git add data.json
           git diff --cached --quiet || git commit -m "scan $(date -u +%FT%TZ)"
           git push
+      - name: Publish bars.json to the data branch
+        run: |
+          mkdir -p /tmp/out && cp bars.json /tmp/out/ && cd /tmp/out
+          git init -q -b data
+          git config user.name "alpha-engine-bot"
+          git config user.email "alpha-engine-bot@users.noreply.github.com"
+          git add bars.json && git commit -qm "bars $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
