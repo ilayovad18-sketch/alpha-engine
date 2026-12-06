@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="engine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Alpha Engine</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Alpha Engine">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+a[data-v=news],a[data-v=jobs],#rsAi,#aiBtn,#briefBtn,#pfAi,#uni,.p h2:has(+#uni),.g:has(#rsJobs){display:none!important}
+.tabbar{grid-template-columns:repeat(5,1fr)!important}
+#tfSeg button[data-tf="1m"],#tfSeg button[data-tf="5m"],#tfSeg button[data-tf="1mo"]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night-shift quant terminal, exactly the look of the user's three clips.
+   IDEA: one engine with rooms; skins replicate each clip (ALPHA ENGINE black+yellow, QUANT navy+green, DESK teal+coral).
+   PICTURE: a glowing strategy-mutation sphere, a swarm torus, a quote corridor — all driven by real scans.
+   COLOUR+TYPE: per skin tokens; JetBrains Mono data, Space Grotesk titles, Heebo Hebrew.
+   LAYOUT: KPI header, method cards, dense hairline panels; phone gets an app tab bar. */
+:root{color-scheme:dark;--mono:"JetBrains Mono",ui-monospace,monospace;--tt:"Space Grotesk","JetBrains Mono",sans-serif;--he:"Heebo",system-ui,sans-serif}
+[data-skin=engine]{--bg:#050505;--pn:#0b0b09;--pn2:#11110d;--ln:#2a2716;--ln2:#3a3520;--ink:#efe9d2;--dim:#8a8468;--acc:#ffd21f;--acc2:#ff3b6b;--up:#ffd21f;--dn:#ff3b6b;--glow:rgba(255,210,31,.35);--cardbg:#ffd21f;--cardink:#111}
+[data-skin=quant]{--bg:#060914;--pn:#0a0f1f;--pn2:#0d1428;--ln:#1a2340;--ln2:#25315a;--ink:#dfe6ff;--dim:#6b7aa6;--acc:#4f8dff;--acc2:#ff4d6d;--up:#2ee58a;--dn:#ff4d6d;--glow:rgba(79,141,255,.35);--cardbg:#16224a;--cardink:#dfe6ff}
+[data-skin=desk]{--bg:#03100e;--pn:#061815;--pn2:#08201c;--ln:#123a33;--ln2:#1b5047;--ink:#d8f5ec;--dim:#5f9488;--acc:#3ff0b8;--acc2:#ff7a5c;--up:#3ff0b8;--dn:#ff7a5c;--glow:rgba(63,240,184,.3);--cardbg:#0b2a24;--cardink:#d8f5ec}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:13px/1.45 var(--mono);overflow-x:clip;min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.he{font-family:var(--he);direction:rtl;text-align:right}
+.up{color:var(--up)}.dn{color:var(--dn)}.ac{color:var(--acc)}.dim{color:var(--dim)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin:10px max(1.2vw,8px) 8px;padding:12px 14px;border:1px solid var(--ln2);border-radius:10px;background:linear-gradient(180deg,var(--pn2),var(--pn));padding-top:max(12px,env(safe-area-inset-top))}
+.logo{width:46px;height:46px;border:1.5px solid var(--acc);border-radius:9px;display:grid;place-items:center;box-shadow:0 0 18px var(--glow)}
+.logo svg{width:30px;height:30px}
+.ttl h1{margin:0;font:700 clamp(16px,2.4vw,24px)/1.1 var(--tt);letter-spacing:.3px}
+.ttl h1 b{color:var(--acc);font-weight:700}
+.ttl .sub{color:var(--dim);font-size:11px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:3px}
+.live{display:inline-flex;align-items:center;gap:5px;color:var(--acc);font-weight:700}
+.live i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:bl 1.4s infinite}
+.live.sim{color:var(--acc2)}
+@keyframes bl{50%{opacity:.25}}
+.kp{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.k>span{display:block;font-size:10px;color:var(--dim);letter-spacing:.8px}
+.k b{font:700 20px/1.15 var(--mono);white-space:nowrap;display:block}
+.k small{color:var(--dim);font-weight:400;font-size:12px}
+.k .bars{display:flex;gap:1px;height:12px;align-items:flex-end;margin-top:2px}
+.k .bars i{width:3px;background:var(--acc);opacity:.8}
+.regime{font-size:10px;border:1px solid currentColor;padding:0 4px;border-radius:3px;margin-inline-start:4px}
+@media(max-width:760px){.hdr{grid-template-columns:auto minmax(0,1fr)}.kp{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.k small{display:block}.k b{font-size:17px}}
+.tape{margin:0 max(1.2vw,8px) 8px;border:1px solid var(--ln);border-radius:6px;overflow:hidden;height:28px;background:var(--pn);display:flex}
+.tape .lab{flex:none;background:var(--acc2);color:#fff;font-weight:700;font-size:11px;padding:6px 8px}
+.tape .run{overflow:hidden;flex:1}
+.tape .run div{display:inline-flex;gap:26px;white-space:nowrap;padding:6px 10px;font-size:11.5px;animation:tp 80s linear infinite}
+@keyframes tp{to{transform:translateX(-50%)}}
+.scanprog{height:2px;margin:-6px max(1.2vw,8px) 6px;overflow:hidden}.scanprog i{display:block;height:100%;width:0;background:var(--acc);box-shadow:0 0 8px var(--acc);transition:width .3s}
+.regs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-bottom:8px}.regs div{border:1px solid var(--ln);border-radius:6px;padding:6px 8px;background:var(--pn)}.regs>div>span{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.6px}.regs b{font-size:14px;white-space:nowrap}
+@media(max-width:1000px){.regs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.t th[data-sort]{cursor:pointer}.t th.on{color:var(--acc)}
+</style>
+<header class="hdr">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><g stroke="currentColor" style="color:var(--acc)" stroke-width="3.2" stroke-linecap="round"><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M31.3 8.7L8.7 31.3"/></g><circle cx="20" cy="20" r="5" fill="var(--bg)" stroke="var(--acc)" stroke-width="2.5"/></svg></div>
+  <div class="ttl">
+    <h1 id="brand">ALPHA <b>//</b> ENGINE</h1>
+    <div class="sub"><span id="liveTag" class="live"><i></i>CONNECTING</span><span>· ALL-WEATHER STRATEGY MUTATOR</span><span id="dateTag"></span><svg width="54" height="12" aria-hidden="true"><polyline id="hdrSpark" fill="none" stroke="var(--acc)" stroke-width="1.3" points=""/></svg></div>
+  </div>
+  <div class="kp">
+    <div class="k"><span>SCANNED</span><b><span id="kScan">0</span><small> / <span id="kTot">0</span></small></b><div class="bars" id="kScanBars"></div></div>
+    <div class="k"><span>SURVIVORS</span><b><span id="kSurv">0</span><small> / 7</small></b><div class="bars" id="kSurvBars"></div></div>
+    <div class="k"><span>PORTFOLIO P&amp;L</span><b id="kPnl">—</b></div>
+    <div class="k"><span>BTC REGIME</span><b id="kBtc">—</b></div>
+    <div class="k"><span>REGIME</span><b id="kReg">—</b><small class="dim" id="kRegSub" style="font-size:10px"></small></div>
+    <div class="k"><span>MODEL LONG HIT</span><b id="kHit">—</b><small class="dim" id="kHitSub" style="font-size:10px"></small></div>
+    <div class="k"><span>UTC</span><b id="kClock">--:--:--</b></div>
+  </div>
+</header>
+<div class="scanprog"><i id="scanProg"></i></div>
+<div class="tape"><div class="lab">LIVE FEED</div><div class="run"><div id="tape">loading prices…</div></div></div>
+
+<style>
+nav.tabs{display:flex;gap:6px;margin:0 max(1.2vw,8px) 8px;overflow-x:auto}
+nav.tabs a{flex:none;padding:9px 14px;border:1px solid var(--ln);border-radius:7px;color:var(--dim);text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.6px;background:var(--pn)}
+nav.tabs a[aria-current=page]{color:var(--cardink);background:var(--cardbg);border-color:var(--acc)}
+nav.tabs a span{font-family:var(--he);font-weight:500;margin-inline-start:6px;opacity:.85}
+.tabbar{display:none}
+@media(max-width:760px){nav.tabs{display:none}.tabbar{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;inset:auto 0 0 0;z-index:20;background:rgba(5,5,5,.94);backdrop-filter:blur(8px);border-top:1px solid var(--ln2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:grid;place-items:center;gap:2px;color:var(--dim);text-decoration:none;font:600 9.5px var(--he);min-height:48px}
+.tabbar a svg{width:21px;height:21px}
+.tabbar a[aria-current=page]{color:var(--acc)}}
+main{padding:0 max(1.2vw,8px)}
+.view{display:none}.view.on{display:block}
+.g{display:grid;gap:8px;grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:8px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s12{grid-column:span 12}
+@media(max-width:1100px){.s3,.s4,.s5{grid-column:span 6}.s7,.s8,.s9{grid-column:span 12}}
+@media(max-width:760px){.s3,.s4,.s5,.s6,.s7,.s8,.s9{grid-column:span 12}}
+.p{background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:8px;padding:9px 11px;position:relative;overflow:hidden}
+.p>h2{margin:0 0 7px;font:700 11.5px/1.3 var(--mono);letter-spacing:.9px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;text-transform:uppercase}
+.p>h2::before{content:"";width:8px;height:8px;background:var(--acc);display:inline-block}
+.p>h2 .r{margin-inline-start:auto;font-weight:500;color:var(--dim);letter-spacing:.3px;text-transform:none;font-size:10.5px}
+.p>h2 .he{font-weight:500;letter-spacing:0;text-transform:none;color:var(--dim);font-size:11.5px}
+.fig{position:relative;min-height:300px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.chip{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:3px;padding:0 5px;font-size:10px;font-weight:700}
+.chip.red{border-color:var(--dn);color:var(--dn)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--ln2);border-radius:6px;overflow:hidden;background:var(--pn)}
+.seg button{background:none;border:0;padding:0 11px;min-height:38px;color:var(--dim);cursor:pointer;font-weight:700;font-size:12px}
+.seg button+button{border-inline-start:1px solid var(--ln2)}
+.seg button[aria-pressed=true]{background:var(--cardbg);color:var(--cardink)}
+.btn{background:var(--pn2);border:1px solid var(--ln2);border-radius:6px;padding:0 13px;min-height:40px;cursor:pointer;font-weight:700;font-size:12px}
+.btn.go{background:var(--acc);color:#0b0b0b;border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:wait}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:#000a;border:1px solid var(--ln2);border-radius:6px;padding:8px 10px;min-height:40px;font-size:16px}
+label.ck{display:inline-flex;gap:6px;align-items:center;color:var(--dim);font-size:12px}
+.note{color:var(--dim);font-size:11px}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+.t th{color:var(--dim);font-weight:500;text-align:left;padding:4px 6px;border-bottom:1px solid var(--ln);white-space:nowrap;font-size:10.5px;letter-spacing:.5px}
+.t td{padding:5px 6px;border-bottom:1px solid color-mix(in srgb,var(--ln) 60%,transparent);white-space:nowrap}
+.t td.n{text-align:right}
+.t tbody tr{cursor:pointer}.t tbody tr:hover,.t tr.sel{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.sc{display:inline-grid;place-items:center;min-width:34px;height:24px;font:800 14px var(--mono);border-radius:3px;color:#0a0a0a}
+.toast{position:fixed;z-index:40;inset:auto 12px calc(80px + env(safe-area-inset-bottom)) auto;max-width:340px;background:var(--pn2);border:1px solid var(--acc);border-radius:8px;padding:10px 12px;box-shadow:0 0 30px var(--glow);font-family:var(--he);direction:rtl}
+.empty{color:var(--dim);padding:18px;text-align:center;font-family:var(--he)}
+</style>
+<nav class="tabs" aria-label="rooms">
+  <a href="#results" data-v="results">RESULTS<span>תוצאות</span></a>
+  <a href="#engine" data-v="engine">ENGINE<span>מנוע</span></a>
+  <a href="#market" data-v="market">MARKET<span>שוק</span></a>
+  <a href="#portfolio" data-v="portfolio">PORTFOLIO<span>תיק</span></a>
+  <a href="#news" data-v="news">NEWS<span>חדשות</span></a>
+  <a href="#jobs" data-v="jobs">JOBS<span>משרות</span></a>
+  <a href="#control" data-v="control">CONTROL<span>הגדרות</span></a>
+</nav>
+<nav class="tabbar" aria-label="rooms">
+  <a href="#results" data-v="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>תוצאות</a>
+  <a href="#engine" data-v="engine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>מנוע</a>
+  <a href="#market" data-v="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 3 6-8 3 3"/></svg>שוק</a>
+  <a href="#portfolio" data-v="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg>תיק</a>
+  <a href="#news" data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>חדשות</a>
+  <a href="#jobs" data-v="jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>משרות</a>
+  <a href="#control" data-v="control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>הגדרות</a>
+</nav>
+
+<main>
+<!-- ================= RESULTS ================= -->
+<section class="view" id="v-results">
+<style>
+.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1fr}}
+.hb{border:1px solid var(--ln2);border-radius:9px;padding:12px 14px;background:linear-gradient(180deg,var(--pn2),var(--pn));position:relative;overflow:hidden}
+.hb::after{content:"";position:absolute;inset:auto -20% -60% auto;width:140px;height:140px;border-radius:50%;background:var(--glow);filter:blur(40px);opacity:.5}
+.hb>span{font-size:10px;color:var(--dim);letter-spacing:.9px}
+#rsPf,#rsJobs,#rsNews,#rsAl{direction:rtl;text-align:right}#rsJobs .stat{direction:rtl}
+.hb b{display:block;font:800 clamp(26px,4vw,38px)/1.1 var(--mono);margin:4px 0}
+.hb p{margin:0;font:12.5px/1.45 var(--he);color:var(--dim);direction:rtl;text-align:right}
+.bl{margin:0;padding:0 18px 0 0;font:15px/1.75 var(--he);direction:rtl;text-align:right}
+.bl b{font-weight:800}
+.trs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+@media(max-width:600px){.trs{grid-template-columns:1fr 1fr}}
+.trs div{border:1px solid var(--ln);border-radius:6px;padding:6px 8px;background:#0006;font-family:var(--he);direction:rtl;text-align:right}
+.trs span{display:block;font-size:11px;color:var(--dim)}.trs b{font:700 16px var(--mono);direction:ltr;display:inline-block}
+.mks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mkc{border:1px solid var(--ln);border-radius:6px;padding:8px;background:#0006;font-family:var(--he);direction:rtl;text-align:right}
+.mkc span{color:var(--dim);font-size:12px}.mkc b{display:block;font:800 26px var(--mono)}
+.mkc .meter{height:4px;background:var(--ln);border-radius:2px;margin-top:6px;overflow:hidden}.mkc .meter i{display:block;height:100%}
+#v-results .st{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--ln);font-family:var(--he);direction:rtl;text-align:right}
+#v-results .st i{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+#v-results .st a{color:var(--ink);text-decoration:none}#v-results .st a:hover{color:var(--acc)}
+</style>
+<style>
+.rtop{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-bottom:10px;direction:rtl}
+.chipx{flex:1 1 160px;border:1px solid var(--ln2);border-radius:10px;padding:8px 12px;background:var(--pn);font-family:var(--he);text-align:right}
+.chipx span{display:block;font-size:11.5px;color:var(--dim)}
+.chipx b{font:800 20px var(--mono);direction:ltr;display:inline-block}
+.chipx small{font-size:12px;color:var(--dim);margin-inline-start:6px}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;direction:rtl}
+.rbar h2{margin:0;font:800 22px/1.2 var(--he)}
+.rbar h2 small{font:500 13px var(--he);color:var(--dim);margin-inline-start:8px}
+.ideas{display:grid;gap:10px}
+.idea{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:6px 16px;align-items:start;border:1px solid var(--ln2);border-radius:12px;padding:12px 14px;background:linear-gradient(180deg,var(--pn2),var(--pn));direction:rtl;font-family:var(--he);cursor:pointer;position:relative;overflow:hidden}
+.idea::before{content:"";position:absolute;inset:0 0 0 auto;width:4px;background:var(--side)}
+.idea:hover{border-color:var(--acc)}
+.rk{font:800 30px/1 var(--mono);color:var(--acc);text-align:center}
+.rk small{display:block;font:600 11px var(--mono);color:var(--dim);margin-top:6px;direction:ltr}
+.who b{font:800 22px/1.1 var(--mono);direction:ltr;display:inline-block}
+.who .nm{display:block;color:var(--dim);font-size:12.5px;margin:2px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag2{display:inline-block;font:800 12px var(--he);padding:3px 10px;border-radius:99px;color:#0b0b0b;margin-inline-end:6px}
+.px{font:700 15px var(--mono);direction:ltr;display:inline-block}
+.lad{margin:4px 0 8px}
+.lad .tr{position:relative;height:10px;border-radius:5px;background:var(--ln);direction:ltr}
+.lad .tr i{position:absolute;top:0;bottom:0;border-radius:5px}
+.lad .mk{position:absolute;top:-5px;width:3px;height:20px;background:var(--ink);border-radius:2px}
+.lad .lb{display:flex;justify-content:space-between;direction:ltr;font:11.5px var(--mono);margin-top:6px}
+.lad .lb span{display:grid;text-align:center}.lad .lb small{font:500 10.5px var(--he);color:var(--dim)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}
+.nums div{border:1px solid var(--ln);border-radius:7px;padding:5px 2px;background:#0005}
+.nums span{display:block;font-size:10.5px;color:var(--dim)}.nums b{font:700 14px var(--mono);direction:ltr;display:inline-block}
+.why h4{margin:0 0 4px;font:700 13px var(--he);color:var(--acc)}
+.why ul{margin:0;padding:0 16px 0 0;font-size:13.5px;line-height:1.6}
+.why li.risk{color:var(--dn);list-style:"⚠ "}
+.why li.ok{list-style:"✓ "}
+@media(max-width:900px){.idea{grid-template-columns:44px minmax(0,1fr)}.idea .lv,.idea .why{grid-column:1/-1}.rk{font-size:24px}}
+details.more{margin-top:14px;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;background:var(--pn)}
+details.more>summary{cursor:pointer;font:700 14px var(--he);direction:rtl;text-align:right;padding:6px;color:var(--acc);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+</style>
+  <div class="rtop">
+    <div class="chipx"><span>מצב השוק</span><b id="rsRegime">—</b><small id="rsRegSub"></small></div>
+    <div class="chipx"><span>אמינות המודל</span><b id="rsGrade">—</b><small id="rsGradeSub"></small></div>
+    <div class="chipx"><span>מעקב אמת</span><b id="rsTrack">—</b><small id="rsTrackSub"></small></div>
+    <div class="chipx"><span>עדכון אחרון</span><b id="rsData">—</b><small id="rsDataSub"></small></div>
+  </div>
+  <div class="rbar">
+    <h2>ההזדמנויות הטובות ביותר מהסריקה<small id="idMeta"></small></h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <div class="seg" id="idSeg"><button data-f="all" aria-pressed="true">הכל</button><button data-f="L">לונג</button><button data-f="S">שורט</button></div>
+      <button class="btn" id="rsCopy">העתק רשימה</button><button class="btn go" id="rsAi">דוח AI מסכם</button>
+    </div>
+  </div>
+  <div id="rsAiOut" class="ai" hidden></div>
+  <div class="ideas" id="ideas"><div class="empty">סורק… הרשימה תופיע כאן.</div></div>
+  <p class="note he" style="margin-top:8px">הדירוג לפי תוחלת לעסקה: סיכוי ההצלחה ההיסטורי של הציון בסימול × המרחק ליעד, פחות הסיכוי לסטופ × המרחק לסטופ. ניתוח טכני ונתוני עבר בלבד, לא ייעוץ השקעות.</p>
+  <details class="more" id="moreDet"><summary>▾ נתונים מורחבים: סיכום, מעקב אמת, אסטרטגיות ותיקים</summary>
+  <div class="p" style="margin:8px 0"><h2>Bottom line <span class="he">השורה התחתונה</span></h2><ul class="bl" id="rsBottom"></ul></div>
+  <div class="g">
+    <div class="p s12">
+      <h2>Markets <span class="he">ציון ממוצע לפי שוק</span></h2>
+      <div class="mks" id="rsMk"></div>
+      <h2 style="margin-top:10px">Portfolios <span class="he">תיקים</span></h2>
+      <div id="rsPf"></div><div class="note he" id="rsAl"></div>
+    </div>
+  </div>
+  <div class="g">
+    <div class="p s6"><h2>Top long setups <span class="he">הזדמנויות לונג</span></h2><div class="scroll"><table class="t" id="rsLong"><thead><tr><th>SYMBOL</th><th>SCORE</th><th>ENTRY</th><th>STOP</th><th>TARGET</th><th>R:R</th><th>P(WIN)</th><th>EXP</th><th>QTY</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="p s6"><h2>Weakest · short setups <span class="he">החלשים ביותר</span></h2><div class="scroll"><table class="t" id="rsShort"><thead><tr><th>SYMBOL</th><th>SCORE</th><th>ENTRY</th><th>STOP</th><th>TARGET</th><th>R:R</th><th>P(WIN)</th><th>EXP</th><th>QTY</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+  <div class="g">
+    <div class="p s7">
+      <h2>Live track record <span class="he">מה קרה בפועל לסיגנלים</span><span class="r">forward test · not backtest</span></h2>
+      <div class="trs" id="rsTrStats"></div>
+      <div class="fig" style="min-height:120px"><canvas id="cTrack"></canvas></div>
+      <div class="scroll" style="max-height:340px;overflow-y:auto"><table class="t" id="rsTrack2"><thead><tr><th>DATE</th><th>SYMBOL</th><th>SIDE</th><th>ENTRY</th><th>STOP / TARGET</th><th>STATUS</th><th>RESULT</th><th>BARS</th></tr></thead><tbody></tbody></table></div>
+      <p class="note he">כל יום (בטווח יומי, נתונים חיים) נשמרות עד 8 ההזדמנויות המובילות. עסקה נסגרת ביעד, בסטופ או אחרי 20 ימי מסחר; אם יעד וסטופ באותו נר – נספר כסטופ. כולל 0.3% עלויות. * = רווח/הפסד לא ממומש.</p>
+    </div>
+    <div class="p s5">
+      <h2>Strategy leaderboard <span class="he">מה עובד עכשיו</span><span class="r" id="rsLbMeta"></span></h2>
+      <div class="scroll"><table class="t" id="rsFam"><thead><tr><th>FAMILY</th><th>SURVIVED</th><th>AVG UNSEEN</th><th>BEATS HOLD</th><th>SYMBOLS</th></tr></thead><tbody></tbody></table></div>
+      <div class="note" style="margin:8px 0 4px">BEST SYMBOL × STRATEGY · passed walk-forward, costs &amp; luck test</div>
+      <div class="scroll"><table class="t" id="rsPairs"><thead><tr><th>SYM</th><th>STRATEGY</th><th>UNSEEN</th><th>SORTINO</th><th>PF</th><th>FOLDS</th><th>p</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="g">
+    <div class="p s6"><h2>Jobs <span class="he">משרות</span></h2><div id="rsJobs"></div></div>
+    <div class="p s6"><h2>Headlines <span class="he">כותרות</span></h2><div id="rsNews"></div></div>
+  </div>
+  </details>
+</section>
+
+<!-- ================= ENGINE ================= -->
+<section class="view" id="v-engine">
+<style>
+.cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{border:1.5px solid var(--acc);border-radius:6px;padding:6px 8px 7px;background:var(--cardbg);color:var(--cardink);cursor:pointer;text-align:left}
+.card.scan{background:var(--pn);color:var(--acc)}
+.card .t1{display:flex;justify-content:space-between;font-size:10px;font-weight:700;opacity:.85}
+.card b{display:block;font:700 13.5px/1.2 var(--tt);margin:2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .m{height:4px;background:color-mix(in srgb,currentColor 25%,transparent);border-radius:2px;overflow:hidden}.card .m i{display:block;height:100%;background:currentColor}
+.card.bear{border-color:var(--dn)}
+.hud{position:absolute;font-size:10px;border:1px solid var(--ln2);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:5px 7px;border-radius:4px;line-height:1.5;pointer-events:none}
+.hud b{color:var(--acc);display:block;font-size:9.5px;letter-spacing:.8px}
+.log{height:420px;overflow:auto;font-size:11.5px;line-height:1.55}
+.log .ln{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:6px;padding:1px 0}
+.log .ln small{grid-column:2/3;color:var(--dim);display:block;padding-inline-start:10px}
+.log .t{color:var(--dim)}
+.log .k{color:var(--up);font-weight:700}.log .x{color:var(--dn);font-weight:700}
+.log .ln.hl{background:color-mix(in srgb,var(--dn) 55%,transparent);color:#fff}
+.subtabs{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}
+.subtabs button{background:none;border:1px solid var(--ln2);color:var(--dim);border-radius:4px;font-size:10.5px;padding:3px 8px;cursor:pointer;min-height:28px}
+.subtabs button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
+.mini2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.mini2{grid-template-columns:1fr}}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:10.5px;color:var(--dim);border-top:1px solid var(--ln);margin-top:6px;padding-top:6px}
+.foot b{color:var(--acc)}
+.prog{height:4px;background:var(--ln);border-radius:2px;overflow:hidden;margin-top:4px}.prog i{display:block;height:100%;background:var(--acc)}
+</style>
+  <div class="regs" id="regStrip"></div>
+  <div class="cards" id="cards"></div>
+  <div class="g">
+    <div class="p s5">
+      <h2>Strategy tournament · backtest <span class="r"><span class="chip" id="tourSym">—</span></span></h2>
+      <div class="subtabs" id="tourTabs"><button data-t="eq" aria-pressed="true">01 EQUITY</button><button data-t="mx">02 MATRIX</button><button data-t="hm">03 HEATMAP</button></div>
+      <div class="fig" style="min-height:220px"><canvas id="cTour"></canvas></div>
+      <div class="mini2">
+        <div><div class="note">CRITIC RADAR · best survivor</div><div class="fig" style="min-height:170px"><canvas id="cRadar"></canvas></div></div>
+        <div><div class="note">PASS / FAIL · max DD vs test return</div><div class="fig" style="min-height:170px"><canvas id="cPF"></canvas></div></div>
+      </div>
+      <div class="foot" id="critic">CRITIC KILLS: look-ahead · fee drag · over-trading · overfit</div>
+      <div class="note" style="margin-top:6px">SURVIVORS · walk-forward 3 folds · fees+slippage 0.15%/side · p = random-timing test</div>
+      <div class="scroll"><table class="t" id="surv"><thead><tr><th></th><th>STRATEGY</th><th>UNSEEN</th><th>SHARPE</th><th>SORTINO</th><th>PF</th><th>WIN</th><th>MAX DD</th><th>FOLDS</th><th>p</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="p s7">
+      <h2>Strategy mutation network <span class="r" id="netMeta">—</span></h2>
+      <div class="fig" style="min-height:520px" id="netWrap"><canvas id="cNet"></canvas>
+        <div class="hud" style="left:8px;top:8px"><b>ATTITUDE</b><span id="hudAtt">—</span></div>
+        <div class="hud" style="right:8px;top:8px"><b>GIMBAL SERVO</b><span id="hudGim">—</span></div>
+        <div class="hud" style="left:8px;bottom:8px"><b>REWIRE</b><span id="hudRew">—</span></div>
+        <div class="hud" style="right:8px;bottom:8px"><b>PRUNE</b><span id="hudPru">—</span></div>
+      </div>
+      <div class="foot"><span>LOCKED <b id="fLock">0/7</b></span><span>KEPT <b id="fKept">0</b></span><span>KILLED <b class="dn" id="fKill">0</b></span><span>QUEUED <b id="fQ">0</b></span><span style="margin-inline-start:auto" id="fGen">G1 · #0</span></div>
+      <div class="prog"><i id="fProg" style="width:0"></i></div>
+    </div>
+  </div>
+  <div class="g">
+    <div class="p s5">
+      <h2>Engine harness // tx &amp; strategy logs <span class="r">KEPT · KILLED · RISK</span></h2>
+      <div class="log" id="hlog"></div>
+      <div class="fig" style="min-height:70px"><canvas id="cDD"></canvas></div>
+    </div>
+    <div class="p s7">
+      <h2>Score ladder <span class="r">where each decision lands · <span id="ladTf"></span></span></h2>
+      <div class="bar" style="margin-bottom:4px"><input id="ladQ" placeholder="filter symbol" style="width:140px;min-height:34px;font-size:14px"><label class="ck"><input type="checkbox" id="ladSig"> signals only</label><span class="note">click a column to sort · RS = relative strength percentile vs benchmark · HIT = historical long hit-rate on this symbol</span></div>
+      <div class="scroll" style="max-height:520px;overflow-y:auto"><table class="t" id="ladder"><thead><tr><th data-sort="sc">SCORE</th><th data-sort="sym">SYMBOL</th><th>VERDICT</th><th>PRICE</th><th data-sort="chg">CHG</th><th data-sort="r">RSI</th><th data-sort="rs">RS</th><th data-sort="hit">HIT</th><th>VOTES</th><th>TREND</th><th>AGE</th></tr></thead><tbody></tbody></table></div>
+      <div class="mini2" style="margin-top:8px">
+        <div><div class="note">SCORE MIX · distribution</div><div class="fig" style="min-height:120px"><canvas id="cMix"></canvas></div></div>
+        <div><div class="note">FLOW · buy vs sell volume (selected)</div><div class="fig" style="min-height:120px"><canvas id="cFlow"></canvas></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="g">
+    <div class="p s7">
+      <h2>Trade plans <span class="he">תוכניות מסחר מדורגות</span><span class="r" id="plMeta"></span></h2>
+      <div class="scroll"><table class="t" id="plans"><thead><tr><th>SYMBOL</th><th>SIDE</th><th>SCORE</th><th>ENTRY</th><th>STOP</th><th>TARGET</th><th>R:R</th><th>P(WIN)</th><th>EXP</th><th>QTY</th><th>MTF</th></tr></thead><tbody></tbody></table></div>
+      <p class="note he">סטופ ויעד לפי ATR ורמות תמיכה/התנגדות. P(WIN) = שיעור הפגיעה של הציון בעבר בסימול הזה (* = ממוצע כל הסימולים כשאין מספיק נתונים). EXP = תוחלת לעסקה. בדיקה היסטורית, לא המלצה.</p>
+      <button class="btn go" id="briefBtn">AI DESK BRIEF · תדריך יומי</button>
+      <div id="briefOut" class="ai" hidden></div>
+    </div>
+    <div class="p s5">
+      <h2>Signal calibration <span class="he">האם הציון באמת עובד?</span><span class="r" id="calSym"></span></h2>
+      <div class="fig" style="min-height:210px"><canvas id="cCal"></canvas></div>
+      <div id="calTxt"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARKET ================= -->
+<section class="view" id="v-market">
+<style>
+.mtx{display:grid;gap:2px;font-size:10.5px}
+.mtx div{padding:5px 3px;text-align:center;border-radius:2px;color:#fff;font-weight:700}
+.mtx .h{background:none;color:var(--dim);font-weight:500}
+.meth{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:5px}
+.mm{border:1px solid var(--ln);border-radius:5px;padding:5px 7px;background:#0006}
+.mm span{display:block;color:var(--dim);font-size:10px}
+.mm b{font-size:13px}
+.mm .v{float:right;font-weight:800}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:11px}
+.stat b{display:block;font-size:17px}
+.ai{margin-top:8px;border:1px dashed var(--acc);border-radius:6px;padding:10px;font:14px/1.6 var(--he);direction:rtl;white-space:pre-wrap;max-height:360px;overflow:auto}
+</style>
+  <div class="bar">
+    <div class="seg" id="tfSeg"><button data-tf="1m">1M</button><button data-tf="5m">5M</button><button data-tf="1h">1H</button><button data-tf="1d">1D</button><button data-tf="1wk">1W</button><button data-tf="1mo">1MO</button></div>
+    <div class="seg" id="mkSeg"><button data-mk="all">ALL</button><button data-mk="TA">TASE</button><button data-mk="US">US</button><button data-mk="CR">CRYPTO</button></div>
+    <select id="symSel" aria-label="symbol" style="min-width:130px"></select>
+    <button class="btn go" id="scanBtn">SCAN NOW</button>
+    <button class="btn" id="aiBtn">AI ANALYST</button>
+  </div>
+  <div class="g">
+    <div class="p s8">
+      <h2>The quote corridor <span class="r" id="corMeta">—</span></h2>
+      <div class="fig" style="min-height:400px"><canvas id="cMain"></canvas></div>
+      <div class="note">candles · EMA20 · SMA50 · Bollinger corridor · Ichimoku cloud · S/R levels · Fib · patterns ▲▼ · volume · RSI</div>
+      <div id="aiOut" class="ai" hidden></div>
+    </div>
+    <div class="p s4">
+      <h2>Agent swarm · fair-p torus <span class="r" id="swMeta">—</span></h2>
+      <div class="fig" style="min-height:300px"><canvas id="cTorus"></canvas></div>
+      <div class="stat" id="swStat"></div>
+    </div>
+  </div>
+  <div class="g">
+    <div class="p s7">
+      <h2>Method matrix <span class="he">ניתוח לפי כל שיטה</span><span class="r" id="mmMeta"></span></h2>
+      <div class="meth" id="meth"></div>
+    </div>
+    <div class="p s5">
+      <h2>Payoff matrix · multi-timeframe <span class="r">confluence</span></h2>
+      <div id="mtf" class="mtx"></div>
+      <div class="note" id="mtfNote" style="margin-top:6px">loading timeframes…</div>
+    </div>
+  </div>
+  <div class="g">
+    <div class="p s6">
+      <h2>Exit simulator <span class="r">monte carlo · 3 barriers</span></h2>
+      <div class="bar" style="margin:0 0 6px"><label class="ck">TP×ATR <input id="tpK" type="number" value="2" step="0.5" min="0.5" style="width:70px"></label><label class="ck">SL×ATR <input id="slK" type="number" value="1" step="0.5" min="0.5" style="width:70px"></label><label class="ck">BARS <input id="hzK" type="number" value="20" step="5" min="5" style="width:70px"></label></div>
+      <div class="fig" style="min-height:230px"><canvas id="cExit"></canvas></div>
+      <div class="stat" id="exitStat"></div>
+    </div>
+    <div class="p s6">
+      <h2>Edge oscillator <span class="r">price vs fair value vs crowd</span></h2>
+      <div class="fig" style="min-height:170px"><canvas id="cEdge"></canvas></div>
+      <h2 style="margin-top:8px">Trade tape <span class="r">every bar · bubble = volume</span></h2>
+      <div class="fig" style="min-height:150px"><canvas id="cTape"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section class="view" id="v-portfolio">
+<style>
+.wal b.big{font:800 clamp(26px,5vw,40px)/1.1 var(--mono);display:block}
+.wrow{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:6px;font-size:11px;color:var(--dim)}
+.wrow b{display:block;color:var(--ink);font-size:15px}
+.hform{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:6px;margin-top:8px}
+@media(max-width:600px){.hform{grid-template-columns:1fr 1fr}}
+.alloc{display:flex;height:16px;border-radius:3px;overflow:hidden;margin:6px 0}
+.alloc i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px}
+.x{background:none;border:0;color:var(--dn);cursor:pointer;font-size:15px;min-width:32px;min-height:32px}
+</style>
+  <div class="bar"><div class="seg" id="pfSeg"></div><button class="btn" id="pfNew">+ NEW PORTFOLIO</button><button class="btn" id="pfAi">AI PORTFOLIO REVIEW</button></div>
+  <div class="g">
+    <div class="p s4 wal">
+      <h2>Wallet <span class="r" id="pfName"></span></h2>
+      <span class="note">ALL-TIME P&amp;L · THIS PORTFOLIO</span>
+      <b class="big" id="pfPnl">—</b>
+      <div class="wrow"><span>VALUE<b id="pfVal">—</b></span><span>TODAY<b id="pfDay">—</b></span><span>POSITIONS<b id="pfN">0</b></span><span>WIN / LOSS<b id="pfWL">—</b></span></div>
+      <div class="alloc" id="pfAlloc"></div><div class="leg" id="pfLeg"></div>
+      <div id="pfAiOut" class="ai" hidden></div>
+    </div>
+    <div class="p s8">
+      <h2>Equity curve <span class="r">value of current holdings over time</span></h2>
+      <div class="fig" style="min-height:260px"><canvas id="cPf"></canvas></div>
+    </div>
+  </div>
+  <div class="g">
+    <div class="p s8">
+      <h2>Positions <span class="he">החזקות</span><span class="r">all values in ₪ (USD at live rate)</span></h2>
+      <div class="scroll"><table class="t" id="pos"><thead><tr><th>SYMBOL</th><th>QTY</th><th>AVG COST</th><th>PRICE</th><th>VALUE ₪</th><th>P&amp;L</th><th>%</th><th>SCORE</th><th>WEIGHT</th><th></th></tr></thead><tbody></tbody></table></div>
+      <form class="hform he" id="hForm">
+        <input id="hSym" placeholder="סימול (AAPL / TEVA.TA)" required>
+        <input id="hQty" type="number" step="any" placeholder="כמות" required>
+        <input id="hCost" type="number" step="any" placeholder="מחיר קנייה ממוצע" required>
+        <input id="hDate" type="date" aria-label="תאריך קנייה">
+        <input id="hNote" placeholder="הערה">
+        <button class="btn go">הוסף</button>
+      </form>
+      <p class="note he">מחיר קנייה במטבע הנייר: דולר למניות ארה״ב, שקלים למניות ת״א.</p>
+    </div>
+    <div class="p s4">
+      <h2>Risk &amp; alerts <span class="he">סיכון והתראות</span></h2>
+      <div class="stat" id="risk"></div>
+      <form class="he" id="aForm" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px">
+        <input id="aSym" placeholder="סימול" required>
+        <select id="aType"><option value="above">מחיר מעל</option><option value="below">מחיר מתחת</option><option value="scoreUp">ציון ≥</option><option value="scoreDn">ציון ≤</option><option value="chg">שינוי יומי ±%</option></select>
+        <input id="aVal" type="number" step="any" placeholder="ערך" required>
+        <button class="btn go">הוסף התראה</button>
+      </form>
+      <div id="alerts" class="he" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="view he" id="v-news">
+<style>
+.nw{display:grid;gap:6px}
+.ni{border:1px solid var(--ln);border-radius:6px;padding:8px 10px;background:var(--pn)}
+.ni a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.ni a:hover{color:var(--acc)}
+.ni .mt{color:var(--dim);font-size:11.5px;display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.tag{font:700 10px var(--mono);border:1px solid var(--ln2);border-radius:3px;padding:0 4px;direction:ltr}
+</style>
+  <div class="bar"><button class="btn go" id="newsBtn">רענן חדשות</button><span class="note">גלובס שוק ההון + חדשות Yahoo לסימולים שבתיק וברשימת המעקב. מתרענן כל 15 דק׳.</span></div>
+  <div class="g">
+    <div class="p s6"><h2>שוק ההון · גלובס <span class="r" id="nGMeta"></span></h2><div class="nw" id="nG"><div class="empty">טוען…</div></div></div>
+    <div class="p s6"><h2>חדשות לפי סימול · Yahoo <span class="r" id="nYMeta"></span></h2><div class="nw" id="nY"><div class="empty">טוען…</div></div></div>
+  </div>
+</section>
+
+<!-- ================= JOBS ================= -->
+<section class="view he" id="v-jobs">
+<style>
+.jf{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+@media(max-width:760px){.jf{grid-template-columns:1fr 1fr}.jf .w{grid-column:1/-1}}
+.jl{display:grid;gap:6px}
+.job{border:1px solid var(--ln);border-radius:7px;padding:9px 11px;background:var(--pn);display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:3px 10px;align-items:start}
+.job .sc{grid-row:span 3;height:40px;font-size:16px;width:48px}
+.job h3{margin:0;font-size:14.5px}
+.job h3 a{color:var(--ink);text-decoration:none}.job h3 a:hover{color:var(--acc)}
+.job .mt{font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:3px 10px}
+.job p{margin:0;font-size:12.5px;color:color-mix(in srgb,var(--ink) 70%,var(--dim));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.job select{min-height:34px;font-size:13px;padding:2px 6px;grid-row:span 2}
+.new{font:700 10px var(--mono);color:#111;background:var(--acc);padding:1px 5px;border-radius:3px;margin-inline-start:6px}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.pipe div{border:1px solid var(--ln);border-radius:6px;padding:6px 8px;background:var(--pn)}
+.pipe b{font:800 20px var(--mono);display:block;color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{border:1px solid var(--ln2);border-radius:99px;padding:7px 12px;text-decoration:none;font-size:12.5px}
+</style>
+  <form class="jf" id="jForm">
+    <input class="w" id="jKw" placeholder="מילות מפתח מופרדות בפסיק" aria-label="מילות מפתח">
+    <select id="jArea" aria-label="אזור"><option value="ashk">דרום · אשקלון–שדרות–אשדוד</option><option value="bs">באר שבע והנגב</option><option value="center">מרכז</option><option value="sharon">שרון</option><option value="jlm">ירושלים</option><option value="north">צפון</option><option value="all">כל הארץ</option></select>
+    <select id="jScope" aria-label="היקף"><option value="">כל היקף</option><option value="מלאה">משרה מלאה</option><option value="חלקית">חלקית</option></select>
+    <input id="jEx" placeholder="להוציא מילים" aria-label="מילים להוצאה">
+    <button class="btn go" id="jBtn">סרוק משרות</button>
+  </form>
+  <div class="bar"><label class="ck"><input type="checkbox" id="jHy" checked> כולל היברידי/מרחוק</label><label class="ck"><input type="checkbox" id="jOnlyArea"> רק באזור</label><label class="ck"><input type="checkbox" id="jAuto" checked> סריקה שוטפת כל 20 דק׳</label><span class="note" id="jMeta"></span></div>
+  <div class="pipe" id="pipe"></div>
+  <div class="g">
+    <div class="p s8"><h2>Job scanner <span class="he">משרות</span><span class="r" id="jSrc">drushim · jobmaster</span></h2><div class="jl" id="jList"><div class="empty">לחץ "סרוק משרות".</div></div></div>
+    <div class="p s4">
+      <h2>AI career coach <span class="he">מאמן התאמה</span></h2>
+      <textarea id="jProf" rows="4" style="width:100%" placeholder="ניסיון, הסמכות, שכר רצוי, מגבלות נסיעה"></textarea>
+      <button class="btn go" id="jAi" style="width:100%;margin-top:6px">דרג לי את המשרות</button>
+      <div id="jAiOut" class="ai" hidden></div>
+      <h2 style="margin-top:12px">ערוצים נוספים</h2>
+      <div class="links" id="jLinks"></div>
+      <p class="note">פייסבוק, לינקדאין ו-AllJobs חוסמים קריאה אוטומטית, לכן הם קישורי חיפוש מוכנים ולא נסרקים.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTROL ================= -->
+<section class="view he" id="v-control">
+<style>
+.cg{display:grid;gap:8px}
+.wl{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.wl span{border:1px solid var(--ln2);border-radius:4px;padding:3px 4px 3px 8px;font:12px var(--mono);direction:ltr;display:inline-flex;align-items:center;gap:2px}
+.st{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--ln)}
+.st i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
+</style>
+  <div class="g">
+    <div class="p s6">
+      <h2>Skin <span class="he">עיצוב</span></h2>
+      <div class="seg" id="skinSeg"><button data-s="engine">ALPHA ENGINE</button><button data-s="quant">QUANT</button><button data-s="desk">DESK</button></div>
+      <h2 style="margin-top:14px">Watchlist <span class="he">רשימת מעקב</span></h2>
+      <div class="wl" id="wl"></div>
+      <form id="wlForm" style="display:flex;gap:6px"><input id="wlIn" placeholder="AAPL / ESLT.TA / ETH-USD" style="flex:1"><button class="btn go">הוסף</button></form>
+      <h2 style="margin-top:14px">Position sizing <span class="he">גודל פוזיציה</span></h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><label class="ck">הון לחשבון ₪ <input id="acct" type="number" min="1000" step="1000" style="width:130px"></label><label class="ck">סיכון לעסקה % <input id="riskPct" type="number" min="0.1" max="5" step="0.1" style="width:80px"></label></div>
+      <p class="note">הכמות בתוכניות = (הון × סיכון%) ÷ המרחק לסטופ, ועד 25% מההון בנייר אחד.</p>
+      <h2 style="margin-top:14px">Scan universe <span class="he">מה לסרוק</span></h2>
+      <select id="uni"><option value="wl">רשימת המעקב</option><option value="us">ארה״ב · 40 הגדולות</option><option value="ta">ת״א · מניות מובילות</option><option value="cr">קריפטו · 10</option><option value="etf">מדדים וסקטורים</option><option value="all">הכול (~100 סימולים)</option></select>
+      <h2 style="margin-top:14px">Scan cadence <span class="he">תדירות סריקה בזמן שהדף פתוח</span></h2>
+      <select id="every"><option value="60">כל דקה</option><option value="180">כל 3 דק׳</option><option value="300" selected>כל 5 דק׳</option><option value="900">כל 15 דק׳</option></select>
+    </div>
+    <div class="p s6">
+      <h2>System status <span class="he">חיבורים</span></h2>
+      <div id="status"></div>
+      <h2 style="margin-top:14px">Cloud scan &amp; phone <span class="he">סריקה בענן ועדכונים לטלפון</span></h2>
+      <div id="cloud" class="note" style="font-size:13px">—</div>
+      <p class="note" style="font-size:12.5px">כשהדף סגור, משימה מתוזמנת בענן סורקת את רשימת המעקב, התיקים, ההתראות והמשרות לפי ההגדרות כאן, שומרת את התוצאות לדף ושולחת התראת פוש לאפליקציית Claude בטלפון.</p>
+    </div>
+  </div>
+  <p class="note">ניתוח טכני ובדיקות היסטוריות בלבד. זה לא ייעוץ השקעות, ותוצאות עבר לא מבטיחות תוצאות עתידיות. מחירים: Yahoo Finance, מתעדכנים כל שעה.</p>
+</section>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="feed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
