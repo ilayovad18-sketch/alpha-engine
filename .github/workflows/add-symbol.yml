@@ -29,7 +29,7 @@ jobs:
           python - <<'PY'
           import json, os, re, subprocess
           raw = os.environ["TITLE"][3:].upper().replace(",", " ").split()
-          want = [s for s in dict.fromkeys(raw) if re.fullmatch(r"[A-Z0-9^][A-Z0-9.\-=^]{0,19}", s)]
+          want = [s for s in dict.fromkeys(raw) if re.fullmatch(r"GEMEL:\d{3,8}|[A-Z0-9^][A-Z0-9.\-=^]{0,19}", s)]
           cur = json.load(open("io-capital/symbols.json"))
           cfg = json.load(open("config.json"))["symbols"]
           have = {s.upper() for s in cur + cfg}
@@ -42,7 +42,7 @@ jobs:
           json.dump(sorted(set(cur) | set(good)), open("io-capital/symbols.json", "w"), indent=1)
           lines = []
           if good: lines.append("✅ נוספו למעקב: " + ", ".join(good) + "\nהמחירים יופיעו באפליקציה תוך כמה דקות.")
-          if bad: lines.append("❌ לא נמצאו ב־Yahoo: " + ", ".join(bad) + "\nבודקים את הסימול כפי שמופיע ב־finance.yahoo.com (למשל TEVA.TA, BTC-USD).")
+          if bad: lines.append("❌ לא נמצאו ב־Yahoo: " + ", ".join(bad) + "\nבודקים את הסימול כפי שמופיע ב־finance.yahoo.com (למשל TEVA.TA, BTC-USD). קופת גמל או קרן השתלמות: GEMEL ואחריו מספר הקופה בגמל נט, למשל GEMEL:15286.")
           dup = [s for s in want if s in have]
           if dup: lines.append("ℹ️ כבר במעקב: " + ", ".join(dup))
           if not want: lines.append("לא זיהיתי סימולים. כותרת לדוגמה: add NVDA TEVA.TA")

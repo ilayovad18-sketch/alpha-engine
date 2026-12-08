@@ -151,6 +151,17 @@ dialog h4{margin:14px 0 6px;color:var(--acc);font-size:15px}
 #dHint{grid-column:1/-1;margin:0}
 .bk{border:1px dashed var(--ln2);border-radius:10px;padding:12px 14px;margin-top:14px;display:grid;gap:8px}
 .bk p{margin:0;color:var(--dim);font-size:13px}
+#lock{position:fixed;inset:0;z-index:1000;background:radial-gradient(700px 400px at 50% 0,rgba(255,207,58,.10),transparent 70%),var(--bg);display:grid;place-items:center;padding:24px}
+#lock[hidden]{display:none}
+#lock .box{width:min(320px,100%);text-align:center;display:grid;gap:12px;justify-items:center}
+#lkPin{width:100%;font:800 28px var(--m);text-align:center;letter-spacing:10px;padding:10px;border:1px solid var(--ln2);border-radius:10px;background:var(--pn);direction:ltr;color:var(--ink)}
+body.locked main,body.locked .hdr,body.locked .tape,body.locked nav{visibility:hidden}
+.ban{margin:0 max(1.4vw,8px) 8px;padding:10px 14px;border:1px solid var(--acc);border-radius:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,207,58,.08)}
+.ban[hidden]{display:none}.ban span{flex:1 1 200px;font-size:14px}
+#liveTag{cursor:pointer}
+#v-clients{padding-bottom:80px}
+.st{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}.st dt{color:var(--dim);font-size:13px}.st dd{margin:0;font-size:14px}
+.st ul{margin:4px 0 0;padding-inline-start:18px;font:500 12px var(--m);direction:ltr;text-align:left}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -186,6 +197,7 @@ dialog h4{margin:14px 0 6px;color:var(--acc);font-size:15px}
 <button class="fab" id="fab" aria-label="טרייד חדש">+</button>
 
 <main>
+<div class="ban" id="bkBan" hidden><span id="bkBanT"></span><button class="btn go sm" id="bkNow">גיבוי עכשיו</button><button class="btn sm" id="bkLater">מחר</button></div>
 <section class="view" id="v-overview">
   <div class="g">
     <div class="p s8"><h2>הון בניהול<span class="r"><span class="seg" id="rng"><button data-r="7" aria-pressed="false">שבוע</button><button data-r="30" aria-pressed="false">חודש</button><button data-r="0" aria-pressed="true">הכול</button></span></span></h2><div class="fig"><svg id="aumSvg"></svg></div></div>
@@ -205,6 +217,10 @@ dialog h4{margin:14px 0 6px;color:var(--acc);font-size:15px}
   <details class="arch" id="archW" hidden><summary id="archS"></summary><div class="alist" id="archL"></div></details>
   <div class="bk"><b>גיבוי</b><p>הנתונים נשמרים במכשיר הזה בלבד. כדאי לשמור גיבוי פעם בשבוע, ולפני החלפת טלפון.</p><p id="bkLast"></p>
     <div class="row"><button class="btn" id="bak">שמירת גיבוי</button><button class="btn" id="imp">ייבוא מגיבוי</button><input type="file" id="impF" accept=".json,application/json" hidden></div></div>
+  <div class="bk"><b>נעילה</b><p id="lkState" style="margin:0"></p>
+    <div class="row"><button class="btn" id="lkPinB">הגדרת קוד</button><button class="btn" id="lkBioB" hidden></button>
+      <select id="lkAfter" style="max-width:210px" hidden><option value="0">נועלת מיד ביציאה</option><option value="1">נועלת אחרי דקה</option><option value="5">נועלת אחרי 5 דקות</option><option value="15">נועלת אחרי 15 דקות</option></select>
+      <button class="btn" id="lkOff" hidden>ביטול נעילה</button></div></div>
 </section>
 
 <section class="view" id="v-client"><div id="cl"></div></section>
@@ -237,8 +253,16 @@ dialog h4{margin:14px 0 6px;color:var(--acc);font-size:15px}
 <p class="note">באייפון, לאפליקציה שבמסך הבית יש אחסון נפרד מ־Safari. מייבאים את הגיבוי מתוך האפליקציה שהותקנה.</p>
 <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn go" id="insClose">הבנתי</button></div></dialog>
 
+<dialog id="stDlg"><h3>מצב המערכת</h3><div id="stBody"></div>
+<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="stUpd">בדיקת עדכון לאפליקציה</button><button class="btn go" id="stClose">סגירה</button></div></dialog>
+<div id="lock" hidden><div class="box"><div class="logo">IO</div><h3 style="margin:0">IO Capital נעולה</h3>
+<form id="lkF" style="width:100%"><input id="lkPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="קוד" aria-label="קוד"></form>
+<button class="btn go" id="lkBio" hidden>פתיחה עם Face ID / טביעת אצבע</button><p class="dn" id="lkErr" style="margin:0;min-height:1.5em"></p>
+<button class="btn sm" id="lkForgot">שכחתי את הקוד</button></div></div>
+
 <script>
 {
+const APP_V="2026.12.08-4";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ils=v=>"₪"+Math.round(Math.abs(+v||0)).toLocaleString("en-US");
@@ -265,15 +289,16 @@ let lastTry=0,server={ok:0,total:0,errors:[]};
 let C={}, H={syms:{},at:0}, range=0, fetching=false;
 
 /* ================= prices: Alpha Engine data.json, daily history kept on the device ================= */
-const curOf=s=>/\.TA$/i.test(s)?"ILS":"USD";
+const curOf=s=>/\.TA$|^GEMEL:/i.test(s)?"ILS":"USD";
 function putDay(h,d,p){h.t=h.t||[];h.c=h.c||[];const n=h.t.length;if(n&&h.t[n-1]===d)h.c[n-1]=p;else if(!n||h.t[n-1]<d){h.t.push(d);h.c.push(p)}if(h.t.length>800){h.t=h.t.slice(-800);h.c=h.c.slice(-800)}}
 function mergeLatest(v){
   if(!v||!v.px||!(+v.at))return false;
   const day=ds(new Date(v.at)),prev=ds(new Date(v.at-864e5));
-  const up=(s,p,pc,cur,name)=>{const h=H.syms[s];if(h&&h.at>v.at)return;const o=h?{...h,p,pc,at:v.at}:{cur,name,p,pc,t:[],c:[],at:v.at};
-    if(!o.t.length||o.t[o.t.length-1]<prev)putDay(o,prev,pc);putDay(o,day,p);H.syms[s]=o};
+  const up=(s,p,pc,cur,name,mt,mo)=>{const h=H.syms[s];if(h&&h.at>v.at)return;const o=h?{...h,p,pc,at:v.at,name:name||h.name||""}:{cur,name,p,pc,t:[],c:[],at:v.at};
+    if(mo)o.monthly=true;const dd=+mt>0?ds(new Date(+mt)):day,pv=+mt>0?ds(new Date(+mt-864e5)):prev;
+    if(!o.t.length||o.t[o.t.length-1]<pv)putDay(o,pv,pc);putDay(o,dd,p);H.syms[s]=o};
   for(const [s0,o] of Object.entries(v.px)){const s=String(s0).toUpperCase(),p=+(o&&o.p);if(!(p>0))continue;
-    const ch=+o.chg,pc=+o.pc>0?+o.pc:isFinite(ch)&&ch>-100?p/(1+ch/100):p;up(s,p,pc,o.cur==="ILS"?"ILS":"USD",o.name||"")}
+    const ch=+o.chg,pc=+o.pc>0?+o.pc:isFinite(ch)&&ch>-100?p/(1+ch/100):p;up(s,p,pc,o.cur==="ILS"?"ILS":"USD",o.name||"",o.mt,o.monthly)}
   const u=+v.usdils;if(u>0){const h=H.syms["ILS=X"];up("ILS=X",u,h&&h.at<v.at?h.p:(h?h.pc:u),"ILS","USD/ILS")}
   if(v.at>H.at)H.at=v.at;
   try{localStorage.setItem(LS+"_h",JSON.stringify(H))}catch{}
@@ -286,7 +311,7 @@ function mergeHistory(d){
     const s=String(s0).toUpperCase(),cur=H.syms[s],m=new Map();
     if(cur&&cur.t)cur.t.forEach((t,i)=>m.set(t,cur.c[i]));o.t.forEach((t,i)=>{if(+o.c[i]>0)m.set(t,+o.c[i])});
     const t=[...m.keys()].sort().slice(-800),last=t.length?m.get(t[t.length-1]):0;
-    H.syms[s]={cur:o.cur==="ILS"?"ILS":"USD",name:"",p:last,pc:t.length>1?m.get(t[t.length-2]):last,at:0,...cur,t,c:t.map(x=>m.get(x))}}
+    H.syms[s]={cur:o.cur==="ILS"?"ILS":"USD",name:"",p:last,pc:t.length>1?m.get(t[t.length-2]):last,at:0,...cur,t,c:t.map(x=>m.get(x)),ev:{sp:o.sp||[],dv:o.dv||[]}}}
   try{localStorage.setItem(LS+"_h",JSON.stringify(H));localStorage.setItem(LS+"_hat",String(Date.now()))}catch{}
 }
 const getJSON=async u=>{const r=await fetch(u+"?t="+Math.floor(Date.now()/3e4),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()};
@@ -294,7 +319,7 @@ async function loadPrices(manual){
   if(fetching)return;fetching=true;lastTry=Date.now();if(manual)live(true,"מושך מחירים…");
   try{
     try{
-      const d=await getJSON(PX_URL);server={ok:+d.ok||0,total:+d.total||0,errors:d.errors||[]};
+      const d=await getJSON(PX_URL);server={ok:+d.ok||0,total:+d.total||0,errors:d.errors||[],src:"prices",at:+d.at};
       let hAt=0;try{hAt=+localStorage.getItem(LS+"_hat")||0}catch{}
       const gap=neededSyms().some(s=>{const h=px_(s);return !h||(h.t||[]).length<5});
       if(manual||gap||Date.now()-hAt>6*36e5)try{mergeHistory(await getJSON(HIST_URL))}catch{}
@@ -302,7 +327,7 @@ async function loadPrices(manual){
     }catch(e){ /* fallback: the hourly Alpha Engine scan */
       const d=await getJSON(DATA_URL),px={};
       for(const m of d.market||[])if(m&&m.sym&&typeof m.price==="number")px[m.sym]={p:m.price,chg:m.chg,cur:m.cur||"USD"};
-      mergeLatest({at:+d.at,usdils:+d.usdils,px});
+      mergeLatest({at:+d.at,usdils:+d.usdils,px});server={ok:(d.market||[]).length,total:(d.market||[]).length,errors:[],src:"scan",at:+d.at};
     }
     if(manual)toast("המחירים עודכנו");
   }catch(e){if(manual)toast("לא הצלחתי למשוך מחירים")}
@@ -338,7 +363,8 @@ function buildManual(c){
 }
 function buildAuto(c){
   const T=[...(c.trades||[])].sort((a,b)=>a.d<b.d?-1:1),F=[{d:c.startDate,amt:+c.start||0,k:"dep"},...(c.flows||[])].sort((a,b)=>a.d<b.d?-1:1);
-  const pos={},avg={},curs={},missing=new Set();let cash=0,realized=0,ti=0,fi=0,prevV=0,twr=1,flowsTot=0,peak=0;
+  const pos={},avg={},curs={},missing=new Set();let cash=0,realized=0,ti=0,fi=0,prevV=0,twr=1,flowsTot=0,peak=0,divTot=0;
+  const events=[],autoDiv=(c.autoDiv||((c.flows||[]).some(f=>f.k==="div")?"no":"yes"))==="yes",tax=(c.divTax===""||c.divTax==null?25:+c.divTax)/100;
   const series=[],end=today();let d=c.startDate;if(!d||d>end)d=end;
   const lastPx={};T.forEach(t=>{lastPx[t.sym.toUpperCase()]=+t.price});
   let guard=0;
@@ -346,6 +372,9 @@ function buildAuto(c){
     let flowDay=0;
     while(fi<F.length&&F[fi].d<=d){const f=F[fi++],a=+f.amt||0;
       if(f.k==="dep"){cash+=a;flowDay+=a;flowsTot+=a}else if(f.k==="wd"){cash-=a;flowDay-=a;flowsTot-=a}else if(f.k==="div")cash+=a;else if(f.k==="fee")cash-=a}
+    for(const s in pos){if(Math.abs(pos[s])<1e-9)continue;const e=px(s)&&px(s).ev;if(!e)continue;
+      for(const [sd,r] of e.sp||[])if(sd===d&&r>0){pos[s]*=r;avg[s]=(avg[s]||0)/r;if(lastPx[s])lastPx[s]/=r;events.push({d,s,k:"sp",r})}
+      if(autoDiv&&pos[s]>0)for(const [vd,a] of e.dv||[])if(vd===d&&a>0){const net=pos[s]*a*fxOn(curs[s],d)*(1-tax);cash+=net;divTot+=net;events.push({d,s,k:"dv",a,net})}}
     while(ti<T.length&&T[ti].d<=d){const t=T[ti++],s=t.sym.toUpperCase(),q=+t.qty,p=+t.price,cur=t.cur||curOf(s),fx=fxOn(cur,t.d),fee=+t.fee||0;curs[s]=cur;
       if(t.side==="sell"){const sq=Math.min(q,pos[s]||0);realized+=(p-(avg[s]||p))*sq*fx;pos[s]=(pos[s]||0)-q;cash+=q*p*fx-fee}
       else{const nq=(pos[s]||0)+q;avg[s]=nq?(((pos[s]||0)*(avg[s]||0))+q*p)/nq:0;pos[s]=nq;cash-=q*p*fx+fee}}
@@ -363,7 +392,7 @@ function buildAuto(c){
     return{s,qty:pos[s],avg:avg[s],p,cur:curs[s],chg:h&&h.pc?h.p/h.pc-1:0,val,unr:(p-avg[s])*pos[s]*fx,live:!!h,name:h?h.name:""}}).sort((a,b)=>b.val-a.val);
   let bench=null;if(c.bench){const b0=closeOn(c.bench,c.startDate),b1=closeOn(c.bench,today());if(b0&&b1)bench=b1/b0-1}
   const bseries=c.bench&&px(c.bench)?series.map(p=>{const b0=closeOn(c.bench,c.startDate),b=closeOn(c.bench,p.d);return b0&&b?{d:p.d,v:(+c.start||1)*b/b0}:null}).filter(Boolean):null;
-  return{auto:true,value:V,pnl:V-flowsTot,ret,deps:flowsTot-(+c.start||0),chg,day,mtd,dd:peak?twr/peak-1:0,series,rows,cash,realized,lastD:today(),missing:[...missing],bench,bseries};
+  return{auto:true,value:V,pnl:V-flowsTot,ret,deps:flowsTot-(+c.start||0),chg,day,mtd,dd:peak?twr/peak-1:0,series,rows,cash,realized,lastD:today(),missing:[...missing],bench,bseries,events,divTot};
 }
 const list=()=>Object.values(C).filter(c=>!c.archived);
 
@@ -375,6 +404,7 @@ function alerts(){
     if(k.mtd!=null&&k.mtd<=-.07)out.push(["hi",c,`ירידה של ${pct(k.mtd)} מתחילת החודש – להתקשר תוך 24 שעות`]);
     else if(!k.auto&&k.chg<=-.07)out.push(["hi",c,`ירידה של ${pct(k.chg)} מאז העדכון הקודם – להתקשר תוך 24 שעות`]);
     if(k.dd<=-.10)out.push(["hi",c,`${pct(k.dd)} מהשיא – להתקשר תוך 24 שעות`]);
+    for(const e of k.events||[])if(days(e.d)<=14)out.push(["lo",c,e.k==="sp"?`פיצול ${e.s} (${num(e.r,4)}:1) ב־${fd(e.d)} – הכמות עודכנה לבד`:`דיבידנד ${e.s} ב־${fd(e.d)}: ${ils(e.net)} נטו נכנס למזומן`]);
     if(k.missing.length)out.push(["md",c,`אין מחיר ל־${k.missing.join(", ")} – לבדוק את הסימול`]);
     if(k.auto&&k.cash<-1)out.push(["md",c,`מזומן שלילי (${ils(k.cash)}) – כנראה חסרה הפקדה או טרייד`]);
     if(!k.auto&&days(k.lastD)>7)out.push(["md",c,`אין טריידים, והשווי הידני לא עודכן ${days(k.lastD)} ימים`]);
@@ -528,7 +558,7 @@ function renderClient(id){
 
 /* ================= dialogs ================= */
 function dlg(title,fields,onOk,extra){
-  $("#dTitle").textContent=title;
+  $("#dForm").oninput=$("#dForm").onchange=null;$("#dTitle").textContent=title;
   $("#dBody").innerHTML=fields.map(f=>`<label class="f ${f.w?"w":""}">${f.l}${f.t==="ta"?`<textarea name="${f.n}">${esc(f.v)}</textarea>`:f.opts?`<select name="${f.n}">${f.opts.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${v===f.v?"selected":""}>${esc(l)}</option>`}).join("")}</select>`:`<input name="${f.n}" type="${f.t||"text"}" value="${esc(f.v??"")}" ${f.r?"required":""} ${f.t==="number"?'inputmode="decimal" step="any"':""} ${f.ph?`placeholder="${esc(f.ph)}"`:""} ${f.list?`list="${f.list}"`:""}>`}</label>`).join("")+(extra||"");
   const d=$("#dlg");d.showModal();
   $("#dForm").onsubmit=e=>{e.preventDefault();const o={};for(const el of $("#dForm").elements)if(el.name)o[el.name]=el.value.trim();d.close();onOk(o)};
@@ -542,14 +572,31 @@ function dlgTrade(c,i){
     ...(c?[]:[{l:"לקוח",n:"cid",opts:cs.map(x=>[x.id,x.name]),v:cs[0].id,w:1}]),
     {l:"פעולה",n:"side",opts:[["buy","קנייה"],["sell","מכירה"]],v:t.side||"buy"},{l:"תאריך",n:"d",t:"date",v:t.d||today(),r:1},
     {l:"סימול (כמו ב־Yahoo: NVDA, TEVA.TA, BTC-USD)",n:"sym",v:t.sym,r:1,w:1,ph:"NVDA",list:"symList"},
-    {l:"כמות",n:"qty",t:"number",v:t.qty,r:1},{l:"מחיר ליחידה",n:"price",t:"number",v:t.price,r:1},
+    {l:"כמות",n:"qty",t:"number",v:t.qty},{l:"מחיר ליחידה",n:"price",t:"number",v:t.price},{l:"או: סכום כולל, במקום כמות",n:"amt",t:"number",w:1,ph:"למשל 10000 – הכמות תחושב לפי המחיר"},
     {l:"מטבע המחיר",n:"cur",opts:[["","אוטומטי (.TA = ₪, אחרת $)"],["USD","דולר"],["ILS","שקל"]],v:t.cur||""},{l:"עמלה (₪, לא חובה)",n:"fee",t:"number",v:t.fee||""},
     {l:"הערה / סיבה",n:"note",v:t.note,w:1}],
-    o=>{const cc=c||C[o.cid];if(!cc)return;const old=cc,tr=[...(cc.trades||[])],nt={d:o.d,side:o.side,sym:o.sym.toUpperCase(),qty:+o.qty,price:+o.price,cur:o.cur||curOf(o.sym),fee:+o.fee||0,note:o.note};
+    o=>{const cc=c||C[o.cid];if(!cc)return;const sym=o.sym.toUpperCase(),price=+o.price||closeOn(sym,o.d)||0,qty=+o.qty||(+o.amt>0&&price?+o.amt/price:0);
+      if(!(qty>0&&price>0)){toast(price?"חסרה כמות או סכום":"חסר מחיר – לסימול הזה עוד אין מחיר, מקלידים אותו ידנית");return dlgTrade(c,i)}
+      const old=cc,tr=[...(cc.trades||[])],nt={d:o.d,side:o.side,sym,qty:+qty.toFixed(6),price,cur:o.cur||(px(sym)&&px(sym).cur)||curOf(sym),fee:+o.fee||0,note:o.note};
       if(i>=0)tr[i]=nt;else tr.push(nt);save({...cc,trades:tr});
       toast(`${nt.side==="sell"?"מכירה":"קנייה"} ${nt.sym} נרשמה ל${cc.name}`,()=>save(old))},
-    `<datalist id="symList">${known.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>${i>=0?`<div style="grid-column:1/-1"><button type="button" class="btn sm del" id="delT">מחיקת הטרייד</button></div>`:`<p class="note" id="dHint">המזומן, השווי והתשואה מתחשבים לבד. טרייד בדולר מומר לשקל לפי השער של אותו יום. מחירים מתעדכנים כל כ־10 דקות. סימול חדש? אחרי השמירה יופיע למעלה כפתור "הוספה למעקב".</p>`}`);
+    `<datalist id="symList">${known.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>${i>=0?`<div style="grid-column:1/-1"><button type="button" class="btn sm del" id="delT">מחיקת הטרייד</button></div>`:`<p class="note" id="dHint">המזומן, השווי והתשואה מתחשבים לבד, כולל פיצולים ודיבידנדים. טרייד בדולר מומר לשקל לפי השער של אותו יום. קופת גמל / השתלמות: GEMEL:מספר-קופה, ורושמים סכום.</p>`}`);
+  symCheck();
   const dt=$("#delT");if(dt)dt.onclick=()=>{const old=c,tr=[...c.trades];tr.splice(i,1);$("#dlg").close();save({...c,trades:tr});toast("הטרייד נמחק",()=>save(old))};
+}
+function symCheck(){
+  const F=$("#dForm"),E=F.elements,lab=E.sym&&E.sym.closest("label");if(!lab)return;
+  const info=document.createElement("p");info.className="note";info.style.cssText="grid-column:1/-1;margin:0";lab.after(info);
+  const upd=()=>{if(!E.sym||!E.d||!E.amt)return;const s=E.sym.value.trim().toUpperCase(),d=E.d.value,p=+E.price.value,amt=+E.amt.value,h=s&&px(s);
+    if(!s){info.innerHTML="";return}
+    if(!h){info.innerHTML=`<span class="ac">${esc(s)} עוד לא במעקב.</span> אפשר לשמור עם מחיר ידני, ואז ללחוץ למעלה על "הוספה למעקב".`;return}
+    const cl=closeOn(s,d),sy=h.cur==="ILS"?"₪":"$",dg=v=>num(v,v<10?4:2);
+    let t=`<b>${esc(h.name||s)}</b> · עכשיו ${sy}${dg(h.p)}${cl&&d&&d<today()?` · ב־${fd(d)}: ${sy}${dg(cl)}`:""}${h.monthly?" · מתעדכן חודשית (גמל נט, ברוטו)":""}`;
+    if(p>0&&cl){const g=p/cl-1;if(Math.abs(g)>.25)t+=`<br><b class="dn">המחיר רחוק ${g>0?"+":""}${Math.round(g*100)}% מהמחיר של אותו יום${h.cur==="ILS"&&p/cl>50?" – נראה כמו אגורות. מחירי ת״א כאן בשקלים":""}.</b>`}
+    if(!(+E.qty.value)&&amt>0&&(p||cl))t+=`<br>כמות מחושבת: <b class="n">${num(amt/(p||cl),4)}</b> לפי ${sy}${dg(p||cl)}`;
+    else if(!p&&cl)t+=`<br>בלי מחיר – יירשם ${sy}${dg(cl)}.`;
+    info.innerHTML=t};
+  F.oninput=upd;F.onchange=upd;upd();
 }
 function dlgFlow(c){
   dlg(`תנועת מזומן · ${c.name}`,[{l:"סוג",n:"k",opts:[["dep","הפקדה"],["wd","משיכה"],["div","דיבידנד / ריבית"],["fee","עמלה / מס"]],v:"dep"},{l:"תאריך",n:"d",t:"date",v:today(),r:1},{l:"סכום (₪)",n:"amt",t:"number",r:1,w:1},{l:"הערה",n:"note",w:1}],
@@ -572,6 +619,7 @@ function dlgClient(c){
     {l:"סכום התחלה (₪)",n:"start",t:"number",v:e.start,r:1},{l:"תאריך התחלה",n:"startDate",t:"date",v:e.startDate||today(),r:1},
     {l:"מדד ייחוס",n:"bench",opts:[["SPY","S&P 500 (SPY)"],["QQQ","נאסד״ק 100 (QQQ)"],["TA35.TA","ת״א 35"],["","בלי"]],v:e.bench??"SPY"},{l:"רמת סיכון",n:"risk",v:e.risk||"מאוזן",opts:["שמרני","מאוזן","צמיחה"]},
     {l:"מטרה",n:"goal",v:e.goal},{l:"אופק",n:"horizon",v:e.horizon},
+    {l:"דיבידנדים",n:"autoDiv",opts:[["yes","אוטומטי (לפי Yahoo)"],["no","ידני (אני רושם)"]],v:e.autoDiv||((e.flows||[]).some(f=>f.k==="div")?"no":"yes")},{l:"מס על דיבידנד (%)",n:"divTax",t:"number",v:e.divTax??25},
     {l:"הפקדה חודשית קבועה (₪)",n:"monthly",t:"number",v:e.monthly},{l:"ערוץ מועדף",n:"channel",v:e.channel||"וואטסאפ",opts:["וואטסאפ","מייל","שיחה"]},
     {l:"טלפון",n:"phone",t:"tel",v:e.phone},{l:"מועד קשר הבא",n:"nextContact",t:"date",v:e.nextContact},
     {l:"קישור לטבלת מעקב",n:"sheet",t:"url",v:e.sheet,w:1},{l:"הערות",n:"notes",t:"ta",v:e.notes,w:1}],
@@ -643,7 +691,11 @@ $("#sDl").onclick=async()=>{if(!snapBlob){await makeSnap();await new Promise(r=>
 function save(c){
   C[c.id]=c;try{localStorage.setItem(LS,JSON.stringify(C))}catch(e){toast("השמירה נכשלה – אין מקום במכשיר")}render();
 }
-function bkTag(){let t="";try{const b=+localStorage.getItem(LS+"_bk");t=b?`גיבוי אחרון: ${ago(b)}`:"עוד לא נשמר גיבוי."}catch{}$("#bkLast").textContent=t}
+function bkTag(){let t="",b=0,sn=0;try{b=+localStorage.getItem(LS+"_bk");sn=+localStorage.getItem(LS+"_bksn");t=b?`גיבוי אחרון: ${ago(b)}`:"עוד לא נשמר גיבוי."}catch{}$("#bkLast").textContent=t;
+  const need=list().length&&Date.now()-b>7*864e5&&Date.now()>sn;$("#bkBan").hidden=!need;
+  if(need)$("#bkBanT").textContent=(b?`עברו ${Math.floor((Date.now()-b)/864e5)} ימים מהגיבוי האחרון.`:"עוד לא נשמר גיבוי.")+" הלקוחות שמורים רק בטלפון הזה."}
+$("#bkNow").onclick=()=>$("#bak").click();
+$("#bkLater").onclick=()=>{try{localStorage.setItem(LS+"_bksn",String(Date.now()+864e5))}catch{}bkTag()};
 $("#bak").onclick=async()=>{const json=JSON.stringify({app:"IO Capital",exported:new Date().toString(),clients:C},null,1);
   const ok=await giveFile(new Blob([json],{type:"application/json"}),`IO-Capital-backup-${today()}.json`,"גיבוי IO Capital");
   if(ok){try{localStorage.setItem(LS+"_bk",String(Date.now()))}catch{}bkTag();toast("הגיבוי נשמר")}};
@@ -664,6 +716,68 @@ $("#impF").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target
 function live(on,t){const l=$("#liveTag");l.className="live"+(on?"":" off");l.innerHTML="<i></i>"+esc(t)}
 function pxTag(){const u=px("ILS=X");$("#pxTag").textContent=H.at?`· מחירים ${ago(H.at)}${u?` · $1 = ₪${num(u.p,3)}`:""}`:""}
 $("#pxRef").onclick=()=>loadPrices(true);
+function stOpen(){
+  let hat=0,bk=0;try{hat=+localStorage.getItem(LS+"_hat");bk=+localStorage.getItem(LS+"_bk")}catch{}
+  const miss=neededSyms().filter(s=>!px_(s)),L=lkGet(),when=t=>t?`${ago(t)} (${new Date(t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})})`:"—";
+  const ok=H.at&&Date.now()-H.at<90*6e4&&!miss.length&&!(server.errors||[]).length;
+  $("#stBody").innerHTML=`<p class="${ok?"up":"dn"}" style="margin-top:0;font-weight:700">${ok?"הכול תקין":"יש משהו לבדוק – פרטים למטה"}</p><dl class="st">
+   <dt>מחירים</dt><dd>${when(H.at)}${server.src==="scan"?" · מקור גיבוי (סריקה שעתית)":""}</dd>
+   <dt>ריצה אחרונה</dt><dd>${server.total?`${server.ok} מתוך ${server.total} סימולים`:"—"}${(server.errors||[]).length?`<ul>${server.errors.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`:""}</dd>
+   <dt>היסטוריה</dt><dd>${when(hat)} · ${Object.keys(H.syms).length} סימולים במכשיר</dd>
+   <dt>בשימוש אצל לקוחות</dt><dd>${neededSyms().length}${miss.length?` · <span class="dn">חסרים: ${esc(miss.join(", "))}</span>`:""}</dd>
+   <dt>גיבוי</dt><dd>${bk?when(bk):'<span class="dn">עוד לא נשמר</span>'}</dd>
+   <dt>נעילה</dt><dd>${L&&L.hash?`פעילה${L.cred?" · עם זיהוי ביומטרי":""}`:"כבויה"}</dd>
+   <dt>גרסה</dt><dd class="n">${APP_V}</dd>
+   <dt>ב־GitHub</dt><dd><a class="ac" href="https://github.com/${REPO}/actions" target="_blank" rel="noopener">ריצות</a> · <a class="ac" href="https://github.com/${REPO}/blob/main/io-capital/symbols.json" target="_blank" rel="noopener">סימולים במעקב</a></dd></dl>`;
+  $("#stDlg").showModal()}
+$("#liveTag").onclick=stOpen;$("#stClose").onclick=()=>$("#stDlg").close();
+$("#stUpd").onclick=async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update();toast("נבדק. גרסה חדשה, אם יש, נטענת לבד")}catch{toast("לא הצלחתי לבדוק כרגע")}};
+
+/* ================= lock: PIN (PBKDF2 hash) + optional Face ID / fingerprint (WebAuthn, on-device) ================= */
+const LK=LS+"_lock",lkGet=()=>{try{return JSON.parse(localStorage.getItem(LK)||"null")}catch{return null}};
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function pinHash(pin,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveBits"]);
+  return b64(await crypto.subtle.deriveBits({name:"PBKDF2",salt:ub64(salt),iterations:150000,hash:"SHA-256"},k,256))}
+let locked=false,hiddenAt=0,fails=0,bioOK=false;
+function lkPut(o){try{o?localStorage.setItem(LK,JSON.stringify(o)):localStorage.removeItem(LK)}catch{}lkUI()}
+function lkUI(){const L=lkGet(),on=!!(L&&L.hash);
+  $("#lkState").textContent=on?`הנעילה פעילה${L.cred?" עם זיהוי ביומטרי":""}. הנתונים לא מוצפנים – הנעילה מונעת הצצה של מי שמחזיק את הטלפון.`:"כבויה. מומלץ להפעיל – יש כאן נתונים של לקוחות.";
+  $("#lkPinB").textContent=on?"החלפת קוד":"הגדרת קוד";$("#lkOff").hidden=!on;$("#lkAfter").hidden=!on;if(on)$("#lkAfter").value=String(L.after??1);
+  $("#lkBioB").hidden=!(on&&(bioOK||L.cred));$("#lkBioB").textContent=L&&L.cred?"ביטול Face ID / טביעת אצבע":"הוספת Face ID / טביעת אצבע"}
+function lockNow(){const L=lkGet();if(!L||!L.hash||locked)return;locked=true;$$("dialog[open]").forEach(d=>d.close());
+  document.body.classList.add("locked");$("#lock").hidden=false;$("#lkPin").value="";$("#lkErr").textContent="";$("#lkBio").hidden=!L.cred;
+  if(L.cred&&document.visibilityState==="visible")setTimeout(bioUnlock,350);else setTimeout(()=>$("#lkPin").focus(),100)}
+function unlock(){locked=false;fails=0;$("#lock").hidden=true;document.body.classList.remove("locked");hiddenAt=0}
+async function tryPin(){const L=lkGet(),v=$("#lkPin").value;if(!L||!L.hash)return unlock();if(!v)return;
+  if(await pinHash(v,L.salt)===L.hash)return unlock();fails++;$("#lkPin").value="";
+  if(fails>=5){$("#lkPin").disabled=true;$("#lkErr").textContent="5 ניסיונות שגויים. אפשר לנסות שוב בעוד 30 שניות.";setTimeout(()=>{$("#lkPin").disabled=false;fails=3;$("#lkErr").textContent=""},30000)}
+  else $("#lkErr").textContent="קוד שגוי"}
+$("#lkF").onsubmit=e=>{e.preventDefault();tryPin()};
+$("#lkPin").oninput=()=>{const L=lkGet();if(L&&L.len&&$("#lkPin").value.length===L.len)tryPin()};
+async function bioUnlock(){const L=lkGet();if(!L||!L.cred)return;
+  try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:ub64(L.cred)}],userVerification:"required",timeout:60000}});unlock()}
+  catch(e){$("#lkErr").textContent="אפשר ללחוץ על הכפתור או להקליד קוד"}}
+$("#lkBio").onclick=bioUnlock;
+$("#lkForgot").onclick=()=>{unlock();dlg("שכחתי את הקוד",[{l:'כדי לאפס, כותבים "מחק"',n:"x",r:1,w:1}],o=>{
+    if(o.x!=="מחק"){toast("לא אופס");return lockNow()}
+    try{Object.keys(localStorage).filter(k=>k.startsWith(LS)).forEach(k=>localStorage.removeItem(k))}catch{}location.reload()},
+  `<p class="note" style="grid-column:1/-1">אין דרך לשחזר את הקוד. איפוס מוחק את כל הלקוחות מהמכשיר הזה. אחר כך מייבאים את הגיבוי האחרון.</p>`);
+  $("#dCancel").onclick=()=>{$("#dlg").close();lockNow();$("#dCancel").onclick=()=>$("#dlg").close()}};
+$("#lkPinB").onclick=()=>dlg(lkGet()?"החלפת קוד":"הגדרת קוד נעילה",[{l:"קוד (4–8 ספרות)",n:"p1",t:"password",r:1},{l:"שוב",n:"p2",t:"password",r:1}],async o=>{
+    if(!/^\d{4,8}$/.test(o.p1))return toast("קוד של 4 עד 8 ספרות");if(o.p1!==o.p2)return toast("הקודים לא תואמים");
+    const salt=b64(rnd(16)),L=lkGet()||{after:1};lkPut({...L,salt,hash:await pinHash(o.p1,salt),len:o.p1.length});toast("הנעילה פעילה")},
+  `<p class="note" style="grid-column:1/-1">אם שוכחים את הקוד אפשר רק לאפס את המכשיר ולשחזר מגיבוי.</p>`);
+$("#lkBioB").onclick=async()=>{const L=lkGet();if(!L||!L.hash)return;
+  if(L.cred){const{cred,...rest}=L;lkPut(rest);return toast("הזיהוי הביומטרי בוטל")}
+  try{const cr=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"IO Capital"},user:{id:rnd(16),name:"IO Capital",displayName:"IO Capital"},
+      pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000,attestation:"none"}});
+    lkPut({...lkGet(),cred:b64(cr.rawId)});toast("Face ID / טביעת אצבע פעילים")}catch(e){toast("המכשיר לא אישר זיהוי ביומטרי")}};
+$("#lkAfter").onchange=()=>{const L=lkGet();if(L)lkPut({...L,after:+$("#lkAfter").value})};
+$("#lkOff").onclick=()=>{const old=lkGet();lkPut(null);toast("הנעילה בוטלה",()=>lkPut(old))};
+document.addEventListener("visibilitychange",()=>{const L=lkGet();if(!L||!L.hash)return;
+  if(document.visibilityState==="hidden"){if(!locked)hiddenAt=Date.now();if(!+L.after)lockNow()}
+  else if(!locked&&hiddenAt&&Date.now()-hiddenAt>=(+L.after||0)*6e4)lockNow()});
+try{window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{bioOK=!!v;lkUI()}).catch(()=>{})}catch{}
 $("#addSym").onclick=()=>{const s=$("#addSym").dataset.s||"";
   const body="פותחים את הבקשה הזאת (צריך להיות מחובר ל־GitHub) ולוחצים Submit.\nהבוט יבדוק את הסימולים ב־Yahoo, יוסיף אותם למעקב ויסגור את הבקשה. המחירים יופיעו באפליקציה תוך כמה דקות.";
   open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent("add "+s)}&body=${encodeURIComponent(body)}`,"_blank","noopener")};
@@ -672,12 +786,13 @@ $("#phB").hidden=standalone;
 $("#phB").onclick=()=>$("#insDlg").showModal();
 $("#insClose").onclick=()=>$("#insDlg").close();
 function boot(){
+  lockNow();lkUI();
   try{C=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch{C={}}
   try{const h=JSON.parse(localStorage.getItem(LS+"_h")||"null");if(h&&h.syms)H=h}catch{}
   render();route();
   loadPrices();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
-  setInterval(()=>{pxTag();status();if(document.visibilityState==="visible"&&Date.now()-lastTry>150e3)loadPrices()},60000);
+  setInterval(()=>{pxTag();status();if(!locked&&document.visibilityState==="visible"&&Date.now()-lastTry>150e3)loadPrices()},60000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){render();if(Date.now()-lastTry>45e3)loadPrices()}});
   addEventListener("online",()=>loadPrices());
   addEventListener("storage",e=>{if(e.key===LS){try{C=JSON.parse(e.newValue||"{}")||{}}catch{}render()}});
