@@ -1,0 +1,62 @@
+name: add-symbol
+# Open an issue titled "add NVDA TEVA.TA" (as the repo owner) -> symbols are checked on Yahoo,
+# added to io-capital/symbols.json, prices refresh, and the issue is closed with a reply.
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency: add-symbol
+jobs:
+  add:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'add')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: ${{ github.event.issue.title }}
+      NUM: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.3
+      - name: Check and add the symbols
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess
+          raw = os.environ["TITLE"][3:].upper().replace(",", " ").split()
+          want = [s for s in dict.fromkeys(raw) if re.fullmatch(r"[A-Z0-9^][A-Z0-9.\-=^]{0,19}", s)]
+          cur = json.load(open("io-capital/symbols.json"))
+          cfg = json.load(open("config.json"))["symbols"]
+          have = {s.upper() for s in cur + cfg}
+          new = [s for s in want if s not in have]
+          good, bad = [], []
+          if new:
+              r = subprocess.run(["python", "prices.py", *new], capture_output=True, text=True)
+              out = json.load(open("out/prices.json"))["px"] if os.path.exists("out/prices.json") else {}
+              for s in new: (good if s in out else bad).append(s)
+          json.dump(sorted(set(cur) | set(good)), open("io-capital/symbols.json", "w"), indent=1)
+          lines = []
+          if good: lines.append("✅ נוספו למעקב: " + ", ".join(good) + "\nהמחירים יופיעו באפליקציה תוך כמה דקות.")
+          if bad: lines.append("❌ לא נמצאו ב־Yahoo: " + ", ".join(bad) + "\nבודקים את הסימול כפי שמופיע ב־finance.yahoo.com (למשל TEVA.TA, BTC-USD).")
+          dup = [s for s in want if s in have]
+          if dup: lines.append("ℹ️ כבר במעקב: " + ", ".join(dup))
+          if not want: lines.append("לא זיהיתי סימולים. כותרת לדוגמה: add NVDA TEVA.TA")
+          open("reply.md", "w").write("\n\n".join(lines))
+          open("changed", "w").write("1" if good else "")
+          PY
+      - name: Commit, refresh prices, reply
+        run: |
+          if [ -s changed ]; then
+            git config user.name "io-capital-bot"
+            git config user.email "io-capital-bot@users.noreply.github.com"
+            git add io-capital/symbols.json
+            git commit -qm "io-capital: track symbols from issue #$NUM"
+            git pull -q --rebase origin main && git push -q
+            gh workflow run prices.yml --ref main
+          fi
+          gh issue close "$NUM" --comment "$(cat reply.md)"

@@ -159,7 +159,7 @@ dialog h4{margin:14px 0 6px;color:var(--acc);font-size:15px}
   <div class="logo" aria-hidden="true">IO</div>
   <div class="ttl">
     <h1>IO Capital <b>//</b> תמונת מצב</h1>
-    <div class="sub"><span id="liveTag" class="live"><i></i>טוען…</span><span id="pxTag"></span><button id="pxRef">רענון מחירים</button><button id="phB" class="ph" hidden>התקנה בטלפון</button></div>
+    <div class="sub"><span id="liveTag" class="live"><i></i>טוען…</span><span id="pxTag"></span><button id="pxRef">רענון מחירים</button><button id="addSym" class="ph" hidden></button><button id="phB" class="ph" hidden>התקנה בטלפון</button></div>
   </div>
   <div class="kp">
     <div class="k"><span>הון בניהול</span><b id="kAum">—</b><small id="kDay"></small></div>
@@ -259,7 +259,9 @@ let toastUndo=null;
 const toast=(m,undo)=>{$("#tMsg").textContent=m;$("#tUndo").hidden=!undo;toastUndo=undo;$("#toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").hidden=true,undo?6000:2800)};
 $("#tUndo").onclick=()=>{toastUndo&&toastUndo();$("#toast").hidden=true};
 
-const LS="iocap_snap_v1",DATA_URL="https://raw.githubusercontent.com/ilayovad18-sketch/alpha-engine/main/data.json";
+const LS="iocap_snap_v1",REPO="ilayovad18-sketch/alpha-engine",RAW="https://raw.githubusercontent.com/"+REPO,
+  DATA_URL=RAW+"/main/data.json",PX_URL=RAW+"/prices/prices.json",HIST_URL=RAW+"/prices/history.json";
+let lastTry=0,server={ok:0,total:0,errors:[]};
 let C={}, H={syms:{},at:0}, range=0, fetching=false;
 
 /* ================= prices: Alpha Engine data.json, daily history kept on the device ================= */
@@ -271,24 +273,47 @@ function mergeLatest(v){
   const up=(s,p,pc,cur,name)=>{const h=H.syms[s];if(h&&h.at>v.at)return;const o=h?{...h,p,pc,at:v.at}:{cur,name,p,pc,t:[],c:[],at:v.at};
     if(!o.t.length||o.t[o.t.length-1]<prev)putDay(o,prev,pc);putDay(o,day,p);H.syms[s]=o};
   for(const [s0,o] of Object.entries(v.px)){const s=String(s0).toUpperCase(),p=+(o&&o.p);if(!(p>0))continue;
-    const ch=+o.chg,pc=isFinite(ch)&&ch>-100?p/(1+ch/100):p;up(s,p,pc,o.cur==="ILS"?"ILS":"USD","")}
+    const ch=+o.chg,pc=+o.pc>0?+o.pc:isFinite(ch)&&ch>-100?p/(1+ch/100):p;up(s,p,pc,o.cur==="ILS"?"ILS":"USD",o.name||"")}
   const u=+v.usdils;if(u>0){const h=H.syms["ILS=X"];up("ILS=X",u,h&&h.at<v.at?h.p:(h?h.pc:u),"ILS","USD/ILS")}
   if(v.at>H.at)H.at=v.at;
   try{localStorage.setItem(LS+"_h",JSON.stringify(H))}catch{}
   return true;
 }
+/* 2y daily closes from the prices branch: fills each symbol's history (server wins on the same date) */
+function mergeHistory(d){
+  if(!d||!d.h)return;
+  for(const [s0,o] of Object.entries(d.h)){if(!o||!Array.isArray(o.t)||!Array.isArray(o.c))continue;
+    const s=String(s0).toUpperCase(),cur=H.syms[s],m=new Map();
+    if(cur&&cur.t)cur.t.forEach((t,i)=>m.set(t,cur.c[i]));o.t.forEach((t,i)=>{if(+o.c[i]>0)m.set(t,+o.c[i])});
+    const t=[...m.keys()].sort().slice(-800),last=t.length?m.get(t[t.length-1]):0;
+    H.syms[s]={cur:o.cur==="ILS"?"ILS":"USD",name:"",p:last,pc:t.length>1?m.get(t[t.length-2]):last,at:0,...cur,t,c:t.map(x=>m.get(x))}}
+  try{localStorage.setItem(LS+"_h",JSON.stringify(H));localStorage.setItem(LS+"_hat",String(Date.now()))}catch{}
+}
+const getJSON=async u=>{const r=await fetch(u+"?t="+Math.floor(Date.now()/3e4),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()};
 async function loadPrices(manual){
-  if(fetching)return;fetching=true;if(manual)live(true,"מושך מחירים…");
+  if(fetching)return;fetching=true;lastTry=Date.now();if(manual)live(true,"מושך מחירים…");
   try{
-    const r=await fetch(DATA_URL+"?t="+Math.floor(Date.now()/6e4),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
-    const d=await r.json(),px={};
-    for(const m of d.market||[])if(m&&m.sym&&typeof m.price==="number")px[m.sym]={p:m.price,chg:m.chg,cur:m.cur||"USD"};
-    mergeLatest({at:+d.at,usdils:+d.usdils,px});
-    const miss=neededSyms().filter(s=>!px_(s));
-    live(true,miss.length?`מחירים חיים · חסר: ${miss.join(", ")}`:"מחירים חיים");
+    try{
+      const d=await getJSON(PX_URL);server={ok:+d.ok||0,total:+d.total||0,errors:d.errors||[]};
+      let hAt=0;try{hAt=+localStorage.getItem(LS+"_hat")||0}catch{}
+      const gap=neededSyms().some(s=>{const h=px_(s);return !h||(h.t||[]).length<5});
+      if(manual||gap||Date.now()-hAt>6*36e5)try{mergeHistory(await getJSON(HIST_URL))}catch{}
+      mergeLatest({at:+d.at,usdils:+d.usdils,px:d.px||{}});
+    }catch(e){ /* fallback: the hourly Alpha Engine scan */
+      const d=await getJSON(DATA_URL),px={};
+      for(const m of d.market||[])if(m&&m.sym&&typeof m.price==="number")px[m.sym]={p:m.price,chg:m.chg,cur:m.cur||"USD"};
+      mergeLatest({at:+d.at,usdils:+d.usdils,px});
+    }
     if(manual)toast("המחירים עודכנו");
-  }catch(e){live(false,navigator.onLine===false?"אין רשת · מחירים שמורים":"המחירים לא נטענו · מחירים שמורים");if(manual)toast("לא הצלחתי למשוך מחירים")}
-  fetching=false;render();
+  }catch(e){if(manual)toast("לא הצלחתי למשוך מחירים")}
+  fetching=false;status();render();
+}
+function status(){
+  const miss=neededSyms().filter(s=>!px_(s)),age=H.at?Date.now()-H.at:Infinity,b=$("#addSym");
+  b.hidden=!miss.length;b.dataset.s=miss.join(" ");b.textContent=`הוספה למעקב: ${miss.join(", ")}`;
+  if(navigator.onLine===false)live(false,"אין רשת · מחירים שמורים");
+  else if(age>90*6e4)live(false,H.at?`המחירים לא התעדכנו ${ago(H.at).replace("לפני ","")}`:"המחירים לא נטענו");
+  else live(true,miss.length?`מחירים חיים · חסר: ${miss.join(", ")}`:"מחירים חיים");
 }
 function neededSyms(){const s=new Set();for(const c of list()){(c.trades||[]).forEach(t=>s.add(String(t.sym).toUpperCase()));if(c.bench)s.add(c.bench.toUpperCase())}return[...s]}
 const px_=s=>H.syms[String(s).toUpperCase()];
@@ -523,7 +548,7 @@ function dlgTrade(c,i){
     o=>{const cc=c||C[o.cid];if(!cc)return;const old=cc,tr=[...(cc.trades||[])],nt={d:o.d,side:o.side,sym:o.sym.toUpperCase(),qty:+o.qty,price:+o.price,cur:o.cur||curOf(o.sym),fee:+o.fee||0,note:o.note};
       if(i>=0)tr[i]=nt;else tr.push(nt);save({...cc,trades:tr});
       toast(`${nt.side==="sell"?"מכירה":"קנייה"} ${nt.sym} נרשמה ל${cc.name}`,()=>save(old))},
-    `<datalist id="symList">${known.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>${i>=0?`<div style="grid-column:1/-1"><button type="button" class="btn sm del" id="delT">מחיקת הטרייד</button></div>`:`<p class="note" id="dHint">המזומן, השווי והתשואה מתחשבים לבד. טרייד בדולר מומר לשקל לפי השער של אותו יום. מחירים חיים מגיעים לסימולים שב־Alpha Engine.</p>`}`);
+    `<datalist id="symList">${known.map(s=>`<option value="${esc(s)}">`).join("")}</datalist>${i>=0?`<div style="grid-column:1/-1"><button type="button" class="btn sm del" id="delT">מחיקת הטרייד</button></div>`:`<p class="note" id="dHint">המזומן, השווי והתשואה מתחשבים לבד. טרייד בדולר מומר לשקל לפי השער של אותו יום. מחירים מתעדכנים כל כ־10 דקות. סימול חדש? אחרי השמירה יופיע למעלה כפתור "הוספה למעקב".</p>`}`);
   const dt=$("#delT");if(dt)dt.onclick=()=>{const old=c,tr=[...c.trades];tr.splice(i,1);$("#dlg").close();save({...c,trades:tr});toast("הטרייד נמחק",()=>save(old))};
 }
 function dlgFlow(c){
@@ -639,6 +664,9 @@ $("#impF").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target
 function live(on,t){const l=$("#liveTag");l.className="live"+(on?"":" off");l.innerHTML="<i></i>"+esc(t)}
 function pxTag(){const u=px("ILS=X");$("#pxTag").textContent=H.at?`· מחירים ${ago(H.at)}${u?` · $1 = ₪${num(u.p,3)}`:""}`:""}
 $("#pxRef").onclick=()=>loadPrices(true);
+$("#addSym").onclick=()=>{const s=$("#addSym").dataset.s||"";
+  const body="פותחים את הבקשה הזאת (צריך להיות מחובר ל־GitHub) ולוחצים Submit.\nהבוט יבדוק את הסימולים ב־Yahoo, יוסיף אותם למעקב ויסגור את הבקשה. המחירים יופיעו באפליקציה תוך כמה דקות.";
+  open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent("add "+s)}&body=${encodeURIComponent(body)}`,"_blank","noopener")};
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 $("#phB").hidden=standalone;
 $("#phB").onclick=()=>$("#insDlg").showModal();
@@ -649,8 +677,9 @@ function boot(){
   render();route();
   loadPrices();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
-  setInterval(()=>{pxTag();if(document.visibilityState==="visible"&&Date.now()-H.at>5*6e4)loadPrices()},60000);
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){render();if(Date.now()-H.at>3*6e4)loadPrices()}});
+  setInterval(()=>{pxTag();status();if(document.visibilityState==="visible"&&Date.now()-lastTry>150e3)loadPrices()},60000);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){render();if(Date.now()-lastTry>45e3)loadPrices()}});
+  addEventListener("online",()=>loadPrices());
   addEventListener("storage",e=>{if(e.key===LS){try{C=JSON.parse(e.newValue||"{}")||{}}catch{}render()}});
   if("serviceWorker" in navigator&&location.protocol==="https:"){
     const had=!!navigator.serviceWorker.controller;let reloaded=false;
