@@ -1,6 +1,6 @@
 {
- "at": 1796779544827,
- "usdils": 3.2598,
+ "at": 1796786118475,
+ "usdils": 3.2523,
  "market": [
   {
    "sym": "SPY",
@@ -91,11 +91,11 @@
    "price": 660.62,
    "chg": 1.54,
    "sc": 70,
-   "rsi": 55.1,
-   "ema20": 628.5161,
-   "sma50": 659.6418,
-   "macdh": 6.265,
-   "atr": 26.1778,
+   "rsi": 57.4,
+   "ema20": 631.5737,
+   "sma50": 658.5418,
+   "macdh": 7.1936,
+   "atr": 26.5157,
    "cur": "USD"
   },
   {
@@ -126,12 +126,12 @@
    "sym": "TA35.TA",
    "price": 4153.76,
    "chg": 0.88,
-   "sc": 69,
-   "rsi": 56.3,
-   "ema20": 4027.8315,
-   "sma50": 4074.556,
-   "macdh": 36.515,
-   "atr": 88.0643,
+   "sc": 70,
+   "rsi": 58.6,
+   "ema20": 4039.8246,
+   "sma50": 4072.7888,
+   "macdh": 35.3699,
+   "atr": 86.6451,
    "cur": "ILS"
   },
   {
@@ -232,38 +232,38 @@
   },
   {
    "sym": "BTC-USD",
-   "price": 47414.76,
-   "chg": 0.02,
+   "price": 47076.67,
+   "chg": -0.69,
    "sc": 16,
-   "rsi": 25.7,
-   "ema20": 55593.92,
-   "sma50": 67746.6885,
-   "macdh": -740.5844,
-   "atr": 3698.7564,
+   "rsi": 25.4,
+   "ema20": 55561.721,
+   "sma50": 67739.9267,
+   "macdh": -762.1605,
+   "atr": 3734.3454,
    "cur": "USD"
   },
   {
    "sym": "ETH-USD",
-   "price": 1427.2,
-   "chg": -1.03,
-   "sc": 14,
-   "rsi": 28.3,
-   "ema20": 1614.7838,
-   "sma50": 1950.2628,
-   "macdh": -4.2796,
-   "atr": 106.5052,
+   "price": 1416.46,
+   "chg": -1.78,
+   "sc": 13,
+   "rsi": 27.8,
+   "ema20": 1613.761,
+   "sma50": 1950.048,
+   "macdh": -4.965,
+   "atr": 107.3859,
    "cur": "USD"
   },
   {
    "sym": "SOL-USD",
-   "price": 59.79,
-   "chg": 0.91,
-   "sc": 7,
-   "rsi": 30.8,
-   "ema20": 67.9163,
-   "sma50": 81.5531,
-   "macdh": -0.3401,
-   "atr": 4.4904,
+   "price": 59.13,
+   "chg": -0.2,
+   "sc": 14,
+   "rsi": 29.4,
+   "ema20": 67.8534,
+   "sma50": 81.5399,
+   "macdh": -0.3822,
+   "atr": 4.5029,
    "cur": "USD"
   }
  ],
@@ -330,10 +330,10 @@
   }
  ],
  "errors": [
-  "drushim 'GRC': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=GRC&ssaen=1&page=0",
-  "drushim 'ציות': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A6%D7%99%D7%95%D7%AA&ssaen=1&page=0",
-  "drushim 'ניהול סיכונים': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&",
-  "drushim 'אבטחת מידע': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2&ssaen=1&page=0",
+  "drushim 'GRC': Expecting value: line 1 column 1 (char 0)",
+  "drushim 'ציות': Expecting value: line 1 column 1 (char 0)",
+  "drushim 'ניהול סיכונים': Expecting value: line 1 column 1 (char 0)",
+  "drushim 'אבטחת מידע': Expecting value: line 1 column 1 (char 0)",
   "drushim: 0 jobs parsed (site layout may have changed)"
  ]
 }
