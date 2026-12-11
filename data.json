@@ -1,6 +1,6 @@
 {
- "at": 1796967762608,
- "usdils": 3.3314,
+ "at": 1796975489511,
+ "usdils": 3.3182,
  "market": [
   {
    "sym": "SPY",
@@ -232,38 +232,38 @@
   },
   {
    "sym": "BTC-USD",
-   "price": 46569.7,
-   "chg": -7.64,
-   "sc": 8,
-   "rsi": 29.8,
-   "ema20": 54279.5158,
-   "sma50": 66345.0809,
-   "macdh": -262.9087,
-   "atr": 4057.9944,
+   "price": 46236.67,
+   "chg": -1.37,
+   "sc": 13,
+   "rsi": 29.4,
+   "ema20": 53539.9782,
+   "sma50": 65649.7151,
+   "macdh": -162.1058,
+   "atr": 3888.4403,
    "cur": "USD"
   },
   {
    "sym": "ETH-USD",
-   "price": 1444.19,
-   "chg": -4.33,
-   "sc": 19,
-   "rsi": 33.4,
-   "ema20": 1589.6011,
-   "sma50": 1911.0214,
-   "macdh": 6.2733,
-   "atr": 113.6814,
+   "price": 1428.98,
+   "chg": -1.32,
+   "sc": 22,
+   "rsi": 32.7,
+   "ema20": 1574.6375,
+   "sma50": 1891.9546,
+   "macdh": 7.7275,
+   "atr": 108.039,
    "cur": "USD"
   },
   {
    "sym": "SOL-USD",
-   "price": 57.57,
-   "chg": -7.72,
-   "sc": 1,
-   "rsi": 31.4,
-   "ema20": 66.4434,
-   "sma50": 79.6851,
-   "macdh": -0.1283,
-   "atr": 4.7727,
+   "price": 56.63,
+   "chg": -2.16,
+   "sc": 4,
+   "rsi": 30.4,
+   "ema20": 65.5354,
+   "sma50": 78.753,
+   "macdh": -0.1628,
+   "atr": 4.64,
    "cur": "USD"
   }
  ],
@@ -357,23 +357,13 @@
    "src": "jobmaster",
    "inArea": false,
    "sc": 40
-  },
-  {
-   "title": "מומחה.ית SYSTEM ו DEVOPS",
-   "company": "בזק",
-   "loc": "חולון",
-   "date": "מומחה.ת למשרת System Administrator בכיר.ה, בעלי ניסיון עשיר ומגוון בעולם תשתיות מחשוב מודרניות עם אוריינטציה משמעותית לאוטומציה, DevOps ויישום פלטפורמות מודרניות. השתלבות במחלקה המטפלת בתשתיות מחשוב , בהיקף אלפי שרתים ונמצאת בתהליך התחדשות - הרחבת פריסה בענן, הרחבת סביבות DevOps ו- K8S לסוגיו. הקמה, תפעול, אוטומציה ופיתוח של תשתיות המחשוב הארגוניות - החל מסביבות ה־Data Center הקיימות ועד לסביבות Kubernetes, Cloud ו- AI Infrastructure עבודה צמודה עם צוותי אבטחת מידע, וגופי פיתוח ותפעול מערכות מידע בארגון. קיימות אפשרות קידום והשתלבות בתחומים נוספים . תחומי אחריות מרכזיים: תשתיות ומערכות הפעלה ניהול והקמת שרתי Linux ו-Windows. עבודה בסביבות וירטואליזציה ו-Compute. שילוב בין שרתים פיזיים, וירטואליים ו-Cloud. עבודה עם מערכות אחסון ותשתיות Data Center. עבודה עם מערכות אחסון ותשתיות Data Center. Kubernetes ו- Containers הקמה, תפעול ותחזוקה של Kubernetes Clusters. יישום תשתיות עבור מערכות המבוססות Containers . עבודה עם Helm, Operators ופתרונות Kubernetes מקובלים. שילוב Kubernetes עם Storage, Networking, Security ו-Monitoring. עבודה בסביבת ענן עם צוותי תפעול והקמה של הענן.",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9907193",
-   "src": "jobmaster",
-   "inArea": false,
-   "sc": 40
   }
  ],
  "errors": [
-  "drushim 'GRC': Expecting value: line 1 column 1 (char 0)",
-  "drushim 'ציות': Expecting value: line 1 column 1 (char 0)",
-  "drushim 'ניהול סיכונים': Expecting value: line 1 column 1 (char 0)",
-  "drushim 'אבטחת מידע': Expecting value: line 1 column 1 (char 0)",
+  "drushim 'GRC': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=GRC&ssaen=1&page=0",
+  "drushim 'ציות': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A6%D7%99%D7%95%D7%AA&ssaen=1&page=0",
+  "drushim 'ניהול סיכונים': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&",
+  "drushim 'אבטחת מידע': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2&ssaen=1&page=0",
   "drushim: 0 jobs parsed (site layout may have changed)"
  ]
 }
