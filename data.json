@@ -1,5 +1,5 @@
 {
- "at": 1797161048769,
+ "at": 1797168299474,
  "usdils": 3.3145,
  "market": [
   {
@@ -232,52 +232,68 @@
   },
   {
    "sym": "BTC-USD",
-   "price": 47787.19,
-   "chg": 0.39,
-   "sc": 24,
+   "price": 47781.28,
+   "chg": 0.38,
+   "sc": 23,
    "rsi": 32.8,
-   "ema20": 52534.5241,
-   "sma50": 64334.0752,
-   "macdh": 227.9219,
-   "atr": 3818.7545,
+   "ema20": 52533.9612,
+   "sma50": 64333.957,
+   "macdh": 227.5448,
+   "atr": 3823.0829,
    "cur": "USD"
   },
   {
    "sym": "ETH-USD",
-   "price": 1478.59,
-   "chg": 1.43,
+   "price": 1474.8,
+   "chg": 1.17,
    "sc": 26,
-   "rsi": 37.0,
-   "ema20": 1556.9461,
-   "sma50": 1856.2729,
-   "macdh": 15.6617,
+   "rsi": 36.6,
+   "ema20": 1556.5852,
+   "sma50": 1856.1971,
+   "macdh": 15.4198,
    "atr": 106.2813,
    "cur": "USD"
   },
   {
    "sym": "SOL-USD",
-   "price": 57.66,
-   "chg": 1.0,
-   "sc": 24,
-   "rsi": 32.2,
-   "ema20": 64.1077,
-   "sma50": 76.9598,
-   "macdh": 0.033,
+   "price": 57.47,
+   "chg": 0.67,
+   "sc": 23,
+   "rsi": 31.8,
+   "ema20": 64.0896,
+   "sma50": 76.956,
+   "macdh": 0.0209,
    "atr": 4.5047,
    "cur": "USD"
   }
  ],
- "jobs": [],
+ "jobs": [
+  {
+   "title": "רפרנט/ית ביטוח חיים -משרה מלאה",
+   "company": "דורות ניהול סיכונים בע\"מ",
+   "loc": "אשדוד",
+   "date": "לסוכנות ניהול סיכונים וביטוח וותיקה באשדוד דרושים/ות רפרנטים/ות לביטוח חיים הזדמנות להשתלב בעולם הביטוח והפיננסים בתפקיד מעניין ודינמי, עם אופק מקצועי והתפתחות אישית! התפקיד כולל: עבודה מול חברות ביטוח, לקוחות וסוכנים טיפול בתביעות, קליטת פוליסות וביצוע פעולות מקצועיות במערכות השתלבות בצוות איכותי ותומך. משרה מלאה באשדוד | מתאים גם לבוגרי/ות תואר אקדמי סביבת עבודה מקצועית, נעימה ומאתגרת משרה מלאה",
+   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9925661",
+   "src": "jobmaster",
+   "inArea": true,
+   "sc": 65
+  },
+  {
+   "title": "רפרנט/ית הבטחת איכות (QA Specialist)",
+   "company": "חסוי",
+   "loc": "פארק תעשיות כנות",
+   "date": "תיאור החברה - Noon Aesthetics היא חברה ישראלית מובילה, בתחום פיתוח וייצור מוצרי טיפוח עור מתקדמים. החברה מתמקדת ביצירת פתרונות יעילים לבעיות עור שונות, באמצעות שימוש בטכנולוגיות חדשניות. המוצרים של Noon Aesthetics נמכרים ביותר מ-45 מדינות ברחבי העולם, ומשמשים אנשי מקצוע בתחום הדרמטולוגיה והקוסמטיקה. החברה שמה דגש על איכות, מקצועיות ומצוינות, ומשלבת חדשנות טכנולוגית בתהליכי הפיתוח והייצור שלה. מיקום המשרה – אזור התעשייה כנות (צמוד לגדרה) תחומי אחריות מרכזיים: • ניהול חריגות (Deviations / OOS): קליטה, תיעוד, הובלת תחקירי שורש (Root Cause Analysis) בשיתוף מחלקות הייצור, הפיתוח והמעבדה, והגדרת פעולות מיידיות. • פעולות מתקנות ומונעות (CAPA): בניית תוכניות CAPA בעקבות חריגות, תלונות לקוחות או ממצאי מבדקים, מעקב אחר יישומן בזמן ובדיקת אפקטיביות (Effectiveness Check). • בקרות שינוי (Change Control): ניהול תהליכי שינוי בתהליכי ייצור, ציוד, חומרי גלם ואריזה; הובלת הערכות סיכונים (Risk Assessment) ובחינת השפעה רגולטורית ואיכותית לפני אישור השינוי. • טיפול בתלונות לקוחות (Customer Complaints): ריכוז תלונות מהשוק (כולל תופעות לוואי/אירועים חריגים ב-OTC), ביצוע חקירה מול תיקי האצווה, ניסוח מענה מקצועי והפקת לקחים. • סקירת פרוטוקולים ותיקי אצווה: ביצוע סקירה של מסמכים רשמיים וסקירת תיקי אצווה (Batch Record Review).",
+   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9939412",
+   "src": "jobmaster",
+   "inArea": false,
+   "sc": 40
+  }
+ ],
  "errors": [
   "drushim 'GRC': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=GRC&ssaen=1&page=0",
-  "jobmaster 'GRC': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=GRC",
   "drushim 'ציות': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A6%D7%99%D7%95%D7%AA&ssaen=1&page=0",
-  "jobmaster 'ציות': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=%D7%A6%D7%99%D7%95%D7%AA",
   "drushim 'ניהול סיכונים': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&",
-  "jobmaster 'ניהול סיכונים': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=%D7%A0%D7%99%D7%94%D7%95%D7%9C+%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D",
   "drushim 'אבטחת מידע': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2&ssaen=1&page=0",
-  "jobmaster 'אבטחת מידע': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=%D7%90%D7%91%D7%98%D7%97%D7%AA+%D7%9E%D7%99%D7%93%D7%A2",
-  "drushim: 0 jobs parsed (site layout may have changed)",
-  "jobmaster: 0 jobs parsed (site layout may have changed)"
+  "drushim: 0 jobs parsed (site layout may have changed)"
  ]
 }
