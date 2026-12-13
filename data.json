@@ -1,5 +1,5 @@
 {
- "at": 1797182005965,
+ "at": 1797189230613,
  "usdils": 3.3145,
  "market": [
   {
@@ -232,37 +232,37 @@
   },
   {
    "sym": "BTC-USD",
-   "price": 47643.94,
-   "chg": 0.09,
-   "sc": 23,
-   "rsi": 32.4,
-   "ema20": 52520.8812,
-   "sma50": 64331.2102,
-   "macdh": 218.7801,
+   "price": 47934.19,
+   "chg": 0.7,
+   "sc": 24,
+   "rsi": 33.2,
+   "ema20": 52548.5241,
+   "sma50": 64337.0152,
+   "macdh": 237.3031,
    "atr": 3825.236,
    "cur": "USD"
   },
   {
    "sym": "ETH-USD",
-   "price": 1469.91,
-   "chg": 0.84,
-   "sc": 25,
-   "rsi": 36.1,
-   "ema20": 1556.1195,
-   "sma50": 1856.0993,
-   "macdh": 15.1077,
+   "price": 1475.58,
+   "chg": 1.23,
+   "sc": 26,
+   "rsi": 36.7,
+   "ema20": 1556.6595,
+   "sma50": 1856.2127,
+   "macdh": 15.4696,
    "atr": 106.2813,
    "cur": "USD"
   },
   {
    "sym": "SOL-USD",
-   "price": 57.48,
-   "chg": 0.68,
-   "sc": 23,
-   "rsi": 31.8,
-   "ema20": 64.0906,
-   "sma50": 76.9562,
-   "macdh": 0.0216,
+   "price": 57.89,
+   "chg": 1.4,
+   "sc": 25,
+   "rsi": 32.8,
+   "ema20": 64.1296,
+   "sma50": 76.9644,
+   "macdh": 0.0477,
    "atr": 4.5047,
    "cur": "USD"
   }
@@ -290,11 +290,10 @@
   }
  ],
  "errors": [
-  "drushim 'GRC': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=GRC&ssaen=1&page=0",
-  "jobmaster 'GRC': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=GRC",
-  "drushim 'ציות': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A6%D7%99%D7%95%D7%AA&ssaen=1&page=0",
-  "drushim 'ניהול סיכונים': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&",
-  "drushim 'אבטחת מידע': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2&ssaen=1&page=0",
+  "drushim 'GRC': 403 Client Error: Forbidden for url: https://www.drushim.co.il/api/jobs/search?searchterm=GRC&ssaen=1&page=0",
+  "drushim 'ציות': 403 Client Error: Forbidden for url: https://www.drushim.co.il/api/jobs/search?searchterm=%D7%A6%D7%99%D7%95%D7%AA&ssaen=1&page=0",
+  "drushim 'ניהול סיכונים': 403 Client Error: Forbidden for url: https://www.drushim.co.il/api/jobs/search?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C+%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&pag",
+  "drushim 'אבטחת מידע': 403 Client Error: Forbidden for url: https://www.drushim.co.il/api/jobs/search?searchterm=%D7%90%D7%91%D7%98%D7%97%D7%AA+%D7%9E%D7%99%D7%93%D7%A2&ssaen=1&page=0",
   "drushim: 0 jobs parsed (site layout may have changed)"
  ]
 }
