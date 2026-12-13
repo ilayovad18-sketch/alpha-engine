@@ -1,5 +1,5 @@
 {
- "at": 1797155435840,
+ "at": 1797161048769,
  "usdils": 3.3145,
  "market": [
   {
@@ -232,78 +232,52 @@
   },
   {
    "sym": "BTC-USD",
-   "price": 48222.25,
-   "chg": 1.3,
-   "sc": 25,
-   "rsi": 34.1,
-   "ema20": 52575.9582,
-   "sma50": 64342.7763,
-   "macdh": 255.6864,
+   "price": 47787.19,
+   "chg": 0.39,
+   "sc": 24,
+   "rsi": 32.8,
+   "ema20": 52534.5241,
+   "sma50": 64334.0752,
+   "macdh": 227.9219,
    "atr": 3818.7545,
    "cur": "USD"
   },
   {
    "sym": "ETH-USD",
-   "price": 1487.2,
-   "chg": 2.02,
-   "sc": 27,
-   "rsi": 38.0,
-   "ema20": 1557.7661,
-   "sma50": 1856.4451,
-   "macdh": 16.2111,
+   "price": 1478.59,
+   "chg": 1.43,
+   "sc": 26,
+   "rsi": 37.0,
+   "ema20": 1556.9461,
+   "sma50": 1856.2729,
+   "macdh": 15.6617,
    "atr": 106.2813,
    "cur": "USD"
   },
   {
    "sym": "SOL-USD",
-   "price": 57.97,
-   "chg": 1.54,
-   "sc": 25,
-   "rsi": 33.0,
-   "ema20": 64.1373,
-   "sma50": 76.966,
-   "macdh": 0.0528,
+   "price": 57.66,
+   "chg": 1.0,
+   "sc": 24,
+   "rsi": 32.2,
+   "ema20": 64.1077,
+   "sma50": 76.9598,
+   "macdh": 0.033,
    "atr": 4.5047,
    "cur": "USD"
   }
  ],
- "jobs": [
-  {
-   "title": "רפרנט/ית ביטוח חיים -משרה מלאה",
-   "company": "דורות ניהול סיכונים בע\"מ",
-   "loc": "אשדוד",
-   "date": "לסוכנות ניהול סיכונים וביטוח וותיקה באשדוד דרושים/ות רפרנטים/ות לביטוח חיים הזדמנות להשתלב בעולם הביטוח והפיננסים בתפקיד מעניין ודינמי, עם אופק מקצועי והתפתחות אישית! התפקיד כולל: עבודה מול חברות ביטוח, לקוחות וסוכנים טיפול בתביעות, קליטת פוליסות וביצוע פעולות מקצועיות במערכות השתלבות בצוות איכותי ותומך. משרה מלאה באשדוד | מתאים גם לבוגרי/ות תואר אקדמי סביבת עבודה מקצועית, נעימה ומאתגרת משרה מלאה",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9925661",
-   "src": "jobmaster",
-   "inArea": true,
-   "sc": 65
-  },
-  {
-   "title": "דרוש/ה חשב/ת",
-   "company": "חסוי",
-   "loc": "פתח תקווה",
-   "date": "לחברה מובילה בתחום הבריאות וה-Wellness, חברת בת של תאגיד ציבורי גלובלי, דרוש/ה חשב/ת להשתלבות בתפקיד משמעותי ומרכזי במחלקת הכספים. אם את/ה מחפש/ת תפקיד המשלב אחריות מקצועית רחבה, עבודה מול הנהלה בכירה וחשיפה לסביבה עסקית גלובלית, נשמח להכיר אותך. תחומי אחריות • אחריות מלאה על הכנת הדוחות הכספיים הרבעוניים והשנתיים בהתאם ל-IFRS. • ניהול והובלת תהליך הסגירה החודשית והדיווחים הכספיים. • עבודה שוטפת מול רואי החשבון המבקרים וחברת האם. • אחריות על בקרות פיננסיות, דיווחים וציות לנהלים ולרגולציה. • הכנת ניתוחים פיננסיים, מצגות וחומרים להנהלה ולדירקטוריון. • ליווי עסקי של ההנהלה וקבלת החלטות פיננסיות. • הובלת פרויקטים לייעול תהליכים, אוטומציה ושיפור מערכות מידע פיננסיות. • אחריות מקצועית על תחום התקציב, הבקרה והדיווח בארגון.",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9936387",
-   "src": "jobmaster",
-   "inArea": false,
-   "sc": 40
-  },
-  {
-   "title": "רפרנט/ית הבטחת איכות (QA Specialist)",
-   "company": "חסוי",
-   "loc": "פארק תעשיות כנות",
-   "date": "תיאור החברה - Noon Aesthetics היא חברה ישראלית מובילה, בתחום פיתוח וייצור מוצרי טיפוח עור מתקדמים. החברה מתמקדת ביצירת פתרונות יעילים לבעיות עור שונות, באמצעות שימוש בטכנולוגיות חדשניות. המוצרים של Noon Aesthetics נמכרים ביותר מ-45 מדינות ברחבי העולם, ומשמשים אנשי מקצוע בתחום הדרמטולוגיה והקוסמטיקה. החברה שמה דגש על איכות, מקצועיות ומצוינות, ומשלבת חדשנות טכנולוגית בתהליכי הפיתוח והייצור שלה. מיקום המשרה – אזור התעשייה כנות (צמוד לגדרה) תחומי אחריות מרכזיים: • ניהול חריגות (Deviations / OOS): קליטה, תיעוד, הובלת תחקירי שורש (Root Cause Analysis) בשיתוף מחלקות הייצור, הפיתוח והמעבדה, והגדרת פעולות מיידיות. • פעולות מתקנות ומונעות (CAPA): בניית תוכניות CAPA בעקבות חריגות, תלונות לקוחות או ממצאי מבדקים, מעקב אחר יישומן בזמן ובדיקת אפקטיביות (Effectiveness Check). • בקרות שינוי (Change Control): ניהול תהליכי שינוי בתהליכי ייצור, ציוד, חומרי גלם ואריזה; הובלת הערכות סיכונים (Risk Assessment) ובחינת השפעה רגולטורית ואיכותית לפני אישור השינוי. • טיפול בתלונות לקוחות (Customer Complaints): ריכוז תלונות מהשוק (כולל תופעות לוואי/אירועים חריגים ב-OTC), ביצוע חקירה מול תיקי האצווה, ניסוח מענה מקצועי והפקת לקחים. • סקירת פרוטוקולים ותיקי אצווה: ביצוע סקירה של מסמכים רשמיים וסקירת תיקי אצווה (Batch Record Review).",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9939412",
-   "src": "jobmaster",
-   "inArea": false,
-   "sc": 40
-  }
- ],
+ "jobs": [],
  "errors": [
   "drushim 'GRC': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=GRC&ssaen=1&page=0",
+  "jobmaster 'GRC': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=GRC",
   "drushim 'ציות': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A6%D7%99%D7%95%D7%AA&ssaen=1&page=0",
+  "jobmaster 'ציות': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=%D7%A6%D7%99%D7%95%D7%AA",
   "drushim 'ניהול סיכונים': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&",
+  "jobmaster 'ניהול סיכונים': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=%D7%A0%D7%99%D7%94%D7%95%D7%9C+%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D",
   "drushim 'אבטחת מידע': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2&ssaen=1&page=0",
-  "drushim: 0 jobs parsed (site layout may have changed)"
+  "jobmaster 'אבטחת מידע': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/?q=%D7%90%D7%91%D7%98%D7%97%D7%AA+%D7%9E%D7%99%D7%93%D7%A2",
+  "drushim: 0 jobs parsed (site layout may have changed)",
+  "jobmaster: 0 jobs parsed (site layout may have changed)"
  ]
 }
