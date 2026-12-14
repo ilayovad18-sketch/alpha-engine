@@ -1,6 +1,6 @@
 {
- "at": 1797199887802,
- "usdils": 3.3145,
+ "at": 1797206553022,
+ "usdils": 3.3235,
  "market": [
   {
    "sym": "SPY",
@@ -232,111 +232,52 @@
   },
   {
    "sym": "BTC-USD",
-   "price": 47789.54,
-   "chg": 0.39,
-   "sc": 24,
-   "rsi": 32.8,
-   "ema20": 52534.7477,
-   "sma50": 64334.1221,
-   "macdh": 228.0718,
+   "price": 47611.45,
+   "chg": 0.02,
+   "sc": 23,
+   "rsi": 32.3,
+   "ema20": 52517.7867,
+   "sma50": 64330.5603,
+   "macdh": 216.7065,
    "atr": 3825.236,
    "cur": "USD"
   },
   {
    "sym": "ETH-USD",
-   "price": 1471.94,
-   "chg": 0.98,
+   "price": 1470.18,
+   "chg": 0.86,
    "sc": 25,
-   "rsi": 36.3,
-   "ema20": 1556.3128,
-   "sma50": 1856.1399,
-   "macdh": 15.2373,
+   "rsi": 36.1,
+   "ema20": 1556.1452,
+   "sma50": 1856.1047,
+   "macdh": 15.125,
    "atr": 106.2813,
    "cur": "USD"
   },
   {
    "sym": "SOL-USD",
-   "price": 57.51,
-   "chg": 0.74,
+   "price": 57.49,
+   "chg": 0.7,
    "sc": 23,
-   "rsi": 31.9,
-   "ema20": 64.0934,
-   "sma50": 76.9568,
-   "macdh": 0.0235,
+   "rsi": 31.8,
+   "ema20": 64.0915,
+   "sma50": 76.9564,
+   "macdh": 0.0222,
    "atr": 4.5047,
    "cur": "USD"
   }
  ],
- "jobs": [
-  {
-   "title": "רפרנט/ית ביטוח חיים -משרה מלאה",
-   "company": "דורות ניהול סיכונים בע\"מ",
-   "loc": "אשדוד",
-   "date": "לסוכנות ניהול סיכונים וביטוח וותיקה באשדוד דרושים/ות רפרנטים/ות לביטוח חיים הזדמנות להשתלב בעולם הביטוח והפיננסים בתפקיד מעניין ודינמי, עם אופק מקצועי והתפתחות אישית! התפקיד כולל: עבודה מול חברות ביטוח, לקוחות וסוכנים טיפול בתביעות, קליטת פוליסות וביצוע פעולות מקצועיות במערכות השתלבות בצוות איכותי ותומך. משרה מלאה באשדוד | מתאים גם לבוגרי/ות תואר אקדמי סביבת עבודה מקצועית, נעימה ומאתגרת משרה מלאה",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9925661",
-   "src": "jobmaster",
-   "inArea": true,
-   "sc": 65
-  },
-  {
-   "title": "כלכלן.ית תקציב ובקרה",
-   "company": "בזק",
-   "loc": "חולון",
-   "date": "התפקיד כולל ליווי כלכלי שוטף של יחידות החברה, ניהול ובקרת תקציבי ההוצאות וההשקעות (OPEX & CAPEX), ניתוח מגמות וביצוע דיווחים להנהלה. תחומי אחריות עיקריים: ניהול ובקרת תקציב שוטפת: ביצוע בקרת \"תקציב מול ביצוע\" (Actual vs. Budget) שוטפת עבור יחידות החברה, תוך התמקדות בבקרת עלויות, הוצאות תפעוליות (OPEX) והשקעות הון (CAPEX). בניית תקציב ותחזיות: שותפות בתהליכי בניית התקציב השנתי של היחידות השונות ועדכונו השוטף באמצעות תחזיות תקופתיות (Forecast). דיווחים וניהול מידע: הובלה והכנת הדיווחים הניהוליים (חודשיים, רבעוניים ושנתיים) להנהלה, כולל הצגת הנתונים, פילוח הוצאות וניתוח סטיות. איתור חריגות והתייעלות: זיהוי מוקדם של מגמות, פערים וסיכונים פיננסיים, הצפת חריגות תקציביות למנהלי היחידות ומתן המלצות אופרטיביות לצעדי התייעלות וחיסכון בעלויות. עבודה מול ממשקים: עבודה צמודה וליווי מקצועי של מנהלי מחלקות ושותפים עסקיים (Business Partners) בתוך הארגון להבנת הצרכים הפיננסיים של היחידות.",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9907182",
-   "src": "jobmaster",
-   "inArea": false,
-   "sc": 40
-  },
-  {
-   "title": "מנהל.ת פרוייקטים לחטיבת הרגולציה",
-   "company": "שר יעוץ והדרכה בע\"מ",
-   "loc": "כוכב יאיר צור יגאל",
-   "date": "התפקיד כולל: ייעוץ ליצרנים וליבואנים של מזון בעמידה בדרישות הרגולטוריות לסימון המוצרים. ניהול נכון של הסיכונים בתחום. היקף משרה- 100%",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9941789",
-   "src": "jobmaster",
-   "inArea": false,
-   "sc": 40
-  },
-  {
-   "title": "מנהל/ת פרויקטים לתחומי איכות הסביבה- משרה באיזור המרכז - משרה היברידית",
-   "company": "שר יעוץ והדרכה בע\"מ",
-   "loc": "חולון",
-   "date": "מה אנחנו מחפשים? אנשים טובים, חיוביים, בעלי יכולת ניהול פרויקט, עבודה במקביל על מגוון משימות, גמישות מחשבתית ופתיחות ללמידה, סביבה משתנה ואתגרים. מה עושים? ייעוץ ללקוחות במפעלי תעשייה וחברות תשתית; מנתחים ומלווים תהליכים במגוון תחומים. ביצוע מבדקי אכיפה וסיוע למפעלים לעמידה בדרישות חוק בתחום הסביבה, ביצוע סקרי סביבה וסיכונים, הקמה ויישום של מערכות ניהוליות עפ\"י ת\"י ISO 14001 (סביבה), ת\"י 50001 (אנרגיה). יעוץ למגוון סוגי תעשיה בתחומי איכות אוויר, שפכים, חומרים מסוכנים והתייעלות אנרגטית. מייעצים למפעלים ברחבי הארץ, מודל העסקה היברידי",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9941790",
-   "src": "jobmaster",
-   "inArea": false,
-   "sc": 40
-  },
-  {
-   "title": "דרוש/ה ממונה בטיחות לחברת בנייה",
-   "company": "חסוי",
-   "loc": "אור יהודה",
-   "date": "ש.א.י יזמות והשקעות בע\"מ, חברה ותיקה לייזום ולביצוע פרויקטי בנייה (סיווג ג4), מחפשת ממונה בטיחות שיוביל את תחום הבטיחות בכל אתרי החברה. מה התפקיד כולל: סיורי בטיחות קבועים באתרי החברה כתיבה והפצה של דוחות בטיחות הכנת תוכניות ניהול בטיחות לפרויקטים ביצוע סקרי סיכונים מעקב אחרי ליקויים ווידוא שהם תוקנו הדרכות בטיחות לעובדים ולקבלני משנה עבודה מול מנהלי עבודה, קבלנים, מזמינים ומפקחי משרד העבודה",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9943172",
-   "src": "jobmaster",
-   "inArea": false,
-   "sc": 40
-  },
-  {
-   "title": "רפרנט/ית הבטחת איכות (QA Specialist)",
-   "company": "חסוי",
-   "loc": "פארק תעשיות כנות",
-   "date": "תיאור החברה - Noon Aesthetics היא חברה ישראלית מובילה, בתחום פיתוח וייצור מוצרי טיפוח עור מתקדמים. החברה מתמקדת ביצירת פתרונות יעילים לבעיות עור שונות, באמצעות שימוש בטכנולוגיות חדשניות. המוצרים של Noon Aesthetics נמכרים ביותר מ-45 מדינות ברחבי העולם, ומשמשים אנשי מקצוע בתחום הדרמטולוגיה והקוסמטיקה. החברה שמה דגש על איכות, מקצועיות ומצוינות, ומשלבת חדשנות טכנולוגית בתהליכי הפיתוח והייצור שלה. מיקום המשרה – אזור התעשייה כנות (צמוד לגדרה) תחומי אחריות מרכזיים: • ניהול חריגות (Deviations / OOS): קליטה, תיעוד, הובלת תחקירי שורש (Root Cause Analysis) בשיתוף מחלקות הייצור, הפיתוח והמעבדה, והגדרת פעולות מיידיות. • פעולות מתקנות ומונעות (CAPA): בניית תוכניות CAPA בעקבות חריגות, תלונות לקוחות או ממצאי מבדקים, מעקב אחר יישומן בזמן ובדיקת אפקטיביות (Effectiveness Check). • בקרות שינוי (Change Control): ניהול תהליכי שינוי בתהליכי ייצור, ציוד, חומרי גלם ואריזה; הובלת הערכות סיכונים (Risk Assessment) ובחינת השפעה רגולטורית ואיכותית לפני אישור השינוי. • טיפול בתלונות לקוחות (Customer Complaints): ריכוז תלונות מהשוק (כולל תופעות לוואי/אירועים חריגים ב-OTC), ביצוע חקירה מול תיקי האצווה, ניסוח מענה מקצועי והפקת לקחים. • סקירת פרוטוקולים ותיקי אצווה: ביצוע סקירה של מסמכים רשמיים וסקירת תיקי אצווה (Batch Record Review).",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9939412",
-   "src": "jobmaster",
-   "inArea": false,
-   "sc": 40
-  }
- ],
+ "jobs": [],
  "errors": [
   "drushim 'GRC': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=GRC&ssaen=1&page=0",
-  "jobmaster 'GRC': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Read timed out. (read timeout=20)",
+  "jobmaster 'GRC': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Max retries exceeded with url: /jobs/?q=GRC (Caused by NewConnectionError(\"HTTPSConnection(host='www.jobmaster.co.il', port=",
   "drushim 'ציות': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A6%D7%99%D7%95%D7%AA&ssaen=1&page=0",
-  "jobmaster 'ציות': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Read timed out. (read timeout=20)",
+  "jobmaster 'ציות': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Max retries exceeded with url: /jobs/?q=%D7%A6%D7%99%D7%95%D7%AA (Caused by NewConnectionError(\"HTTPSConnection(host='www.j",
   "drushim 'ניהול סיכונים': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&",
+  "jobmaster 'ניהול סיכונים': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Max retries exceeded with url: /jobs/?q=%D7%A0%D7%99%D7%94%D7%95%D7%9C+%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D ",
   "drushim 'אבטחת מידע': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2&ssaen=1&page=0",
-  "jobmaster 'אבטחת מידע': 500 Server Error: Internal Server Error for url: https://www.jobmaster.co.il/jobs/q-%D7%90%D7%91%D7%98%D7%97%D7%AA-%D7%9E%D7%99%D7%93%D7%A2/",
-  "drushim: 0 jobs parsed (site layout may have changed)"
+  "jobmaster 'אבטחת מידע': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Max retries exceeded with url: /jobs/?q=%D7%90%D7%91%D7%98%D7%97%D7%AA+%D7%9E%D7%99%D7%93%D7%A2 (Caused by NewConnect",
+  "drushim: 0 jobs parsed (site layout may have changed)",
+  "jobmaster: 0 jobs parsed (site layout may have changed)"
  ]
 }
