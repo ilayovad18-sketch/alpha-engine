@@ -1,6 +1,6 @@
 {
- "at": 1797810169790,
- "usdils": 3.3147,
+ "at": 1797816524860,
+ "usdils": 3.3132,
  "market": [
   {
    "sym": "SPY",
@@ -36,6 +36,18 @@
    "sma50": 345.4924,
    "macdh": -2.2033,
    "atr": 6.7714,
+   "cur": "USD"
+  },
+  {
+   "sym": "MSFT",
+   "price": 452.15,
+   "chg": 2.95,
+   "sc": 14,
+   "rsi": 43.2,
+   "ema20": 460.6998,
+   "sma50": 501.8318,
+   "macdh": -0.7872,
+   "atr": 15.1614,
    "cur": "USD"
   },
   {
@@ -220,38 +232,38 @@
   },
   {
    "sym": "BTC-USD",
-   "price": 46291.36,
-   "chg": -1.61,
-   "sc": 23,
-   "rsi": 36.4,
-   "ema20": 48995.5725,
-   "sma50": 59594.4816,
-   "macdh": 694.3642,
-   "atr": 2378.0377,
+   "price": 45910.86,
+   "chg": -2.41,
+   "sc": 22,
+   "rsi": 35.7,
+   "ema20": 48959.3344,
+   "sma50": 59586.8716,
+   "macdh": 670.0816,
+   "atr": 2361.5645,
    "cur": "USD"
   },
   {
    "sym": "ETH-USD",
-   "price": 1536.69,
-   "chg": -1.71,
-   "sc": 52,
-   "rsi": 48.4,
-   "ema20": 1511.3218,
-   "sma50": 1737.6134,
-   "macdh": 32.4687,
-   "atr": 85.3713,
+   "price": 1516.48,
+   "chg": -3.0,
+   "sc": 50,
+   "rsi": 46.8,
+   "ema20": 1509.397,
+   "sma50": 1737.2092,
+   "macdh": 31.1789,
+   "atr": 84.7467,
    "cur": "USD"
   },
   {
    "sym": "SOL-USD",
-   "price": 59.27,
-   "chg": -1.68,
-   "sc": 25,
-   "rsi": 42.1,
-   "ema20": 60.6327,
-   "sma50": 71.0651,
-   "macdh": 0.9688,
-   "atr": 3.0284,
+   "price": 58.69,
+   "chg": -2.64,
+   "sc": 24,
+   "rsi": 41.2,
+   "ema20": 60.5775,
+   "sma50": 71.0535,
+   "macdh": 0.9318,
+   "atr": 2.9479,
    "cur": "USD"
   }
  ],
@@ -278,7 +290,6 @@
   }
  ],
  "errors": [
-  "MSFT: 401 Client Error: Unauthorized for url: https://query1.finance.yahoo.com/v8/finance/chart/MSFT?range=1y&interval=1d",
   "drushim 'GRC': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=GRC&ssaen=1&page=0",
   "drushim 'ציות': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A6%D7%99%D7%95%D7%AA&ssaen=1&page=0",
   "drushim 'ניהול סיכונים': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&",
