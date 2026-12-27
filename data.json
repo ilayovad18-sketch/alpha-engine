@@ -1,5 +1,5 @@
 {
- "at": 1798371803137,
+ "at": 1798375943167,
  "usdils": 3.2824,
  "market": [
   {
@@ -232,38 +232,38 @@
   },
   {
    "sym": "BTC-USD",
-   "price": 49798.74,
-   "chg": 1.02,
+   "price": 49806.45,
+   "chg": 1.03,
    "sc": 55,
-   "rsi": 49.1,
-   "ema20": 48788.7319,
-   "sma50": 55556.6592,
-   "macdh": 1200.8106,
-   "atr": 2280.8393,
+   "rsi": 49.2,
+   "ema20": 48789.4663,
+   "sma50": 55556.8134,
+   "macdh": 1201.3027,
+   "atr": 2292.0745,
    "cur": "USD"
   },
   {
    "sym": "ETH-USD",
-   "price": 1591.4,
-   "chg": 0.84,
+   "price": 1592.39,
+   "chg": 0.91,
    "sc": 56,
-   "rsi": 53.5,
-   "ema20": 1535.6838,
-   "sma50": 1636.6684,
-   "macdh": 30.3599,
+   "rsi": 53.6,
+   "ema20": 1535.778,
+   "sma50": 1636.6882,
+   "macdh": 30.423,
    "atr": 86.2001,
    "cur": "USD"
   },
   {
    "sym": "SOL-USD",
-   "price": 60.28,
-   "chg": 0.59,
-   "sc": 29,
-   "rsi": 46.2,
-   "ema20": 60.4023,
-   "sma50": 66.6049,
-   "macdh": 1.1296,
-   "atr": 2.9015,
+   "price": 60.44,
+   "chg": 0.85,
+   "sc": 53,
+   "rsi": 46.6,
+   "ema20": 60.4176,
+   "sma50": 66.6081,
+   "macdh": 1.1398,
+   "atr": 2.9066,
    "cur": "USD"
   }
  ],
@@ -276,7 +276,7 @@
   "drushim 'ניהול סיכונים': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D&ssaen=1&",
   "jobmaster 'ניהול סיכונים': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Max retries exceeded with url: /jobs/?q=%D7%A0%D7%99%D7%94%D7%95%D7%9C+%D7%A1%D7%99%D7%9B%D7%95%D7%A0%D7%99%D7%9D ",
   "drushim 'אבטחת מידע': 404 Client Error: Not Found for url: https://www.drushim.co.il/api/jobs/search/?searchterm=%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2&ssaen=1&page=0",
-  "jobmaster 'אבטחת מידע': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Max retries exceeded with url: /jobs/?q=%D7%90%D7%91%D7%98%D7%97%D7%AA+%D7%9E%D7%99%D7%93%D7%A2 (Caused by ConnectTim",
+  "jobmaster 'אבטחת מידע': HTTPSConnectionPool(host='www.jobmaster.co.il', port=443): Max retries exceeded with url: /jobs/?q=%D7%90%D7%91%D7%98%D7%97%D7%AA+%D7%9E%D7%99%D7%93%D7%A2 (Caused by NewConnect",
   "drushim: 0 jobs parsed (site layout may have changed)",
   "jobmaster: 0 jobs parsed (site layout may have changed)"
  ]
